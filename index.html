@@ -6,205 +6,494 @@
 <title>Meridian Helm – Customer support for Shopify stores</title>
 <meta name="description" content="Meridian Helm answers your Shopify store's support emails. Routine questions get a reply within hours; refunds, chargebacks and tricky cases go to a real person.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%2313233F' stroke-width='2.4' stroke-linecap='round' fill='none'%3E%3Ccircle cx='16' cy='16' r='8.5'/%3E%3Cpath d='M16 1.5v6M16 24.5v6M1.5 16h6M24.5 16h6M5.7 5.7l4.3 4.3M22 22l4.3 4.3M26.3 5.7L22 10M10 22l-4.3 4.3'/%3E%3C/g%3E%3Cellipse cx='16' cy='16' rx='3.2' ry='8.5' fill='none' stroke='%230E7A70' stroke-width='2.4'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('mh-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F6F7F4}
-a{color:#0E5E57}a:hover{color:#0A4540}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
-</style>
-<style>
+:root{
+  --navy:#13233F; --navy-2:#1C3050; --navy-deep:#0E1B33; --line:#2E4466;
+  --teal:#0E7A70; --teal-dark:#0E5E57; --teal-glow:#5FD0C2; --mint:#DDEDEA;
+  --paper:#F6F7F4; --ink:#13233F; --muted:#3B4658; --soft:#556176;
+  --amber-bg:#FBEBD3; --amber:#8A4B08;
+  --radius:18px;
+  --bg:#F6F7F4; --surface:#FFFFFF; --surface-2:#F6F7F4; --border:#E4E8E6;
+  --header:rgba(255,255,255,.9); --btn-dark-bg:#13233F; --btn-dark-fg:#fff; --btn-dark-hover:#1C3050;
+  --urgent-bg:#FBE0DC; --urgent:#9A2B1C; --out-bg:#EAF5F3; --out-border:#CBE7E2; --step-num:#13233F;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0F1D36; --surface:#16274A; --surface-2:#1C3054; --border:#2A3E62;
+  --ink:#EEF2F7; --muted:#B7C2D3; --soft:#8E9BB1; --mint:rgba(95,208,194,.14); --teal-dark:#7FE3D6;
+  --header:rgba(15,29,54,.86); --btn-dark-bg:#FFFFFF; --btn-dark-fg:#13233F; --btn-dark-hover:#DDEDEA;
+  --amber-bg:rgba(251,200,120,.14); --amber:#F6C98A; --urgent-bg:rgba(255,130,110,.15); --urgent:#FF9C8C;
+  --out-bg:rgba(95,208,194,.1); --out-border:rgba(95,208,194,.28); --step-num:#0E7A70;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+  --bg:#0F1D36; --surface:#16274A; --surface-2:#1C3054; --border:#2A3E62;
+  --ink:#EEF2F7; --muted:#B7C2D3; --soft:#8E9BB1; --mint:rgba(95,208,194,.14); --teal-dark:#7FE3D6;
+  --header:rgba(15,29,54,.86); --btn-dark-bg:#FFFFFF; --btn-dark-fg:#13233F; --btn-dark-hover:#DDEDEA;
+  --amber-bg:rgba(251,200,120,.14); --amber:#F6C98A; --urgent-bg:rgba(255,130,110,.15); --urgent:#FF9C8C;
+  --out-bg:rgba(95,208,194,.1); --out-border:rgba(95,208,194,.28); --step-num:#0E7A70;
+  color-scheme:dark;
+}
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (max-width: 640px){ h1{font-size:42px !important} h2{font-size:32px !important} section > div, section{padding-left:20px !important;padding-right:20px !important} }
-a:focus-visible{outline:3px solid #0E7A70;outline-offset:3px}
+body{margin:0;background:var(--bg);transition:background-color .2s ease;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;letter-spacing:-0.025em}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal-glow);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease, background-color .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#14968A,var(--teal));color:#fff;box-shadow:0 10px 30px -10px rgba(14,122,112,.7)}
+.btn-primary:hover{background:linear-gradient(135deg,#17A496,#0F877C)}
+.btn-ghost{border:1px solid rgba(255,255,255,.22);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn-dark{background:var(--btn-dark-bg);color:var(--btn-dark-fg)}
+.btn-dark:hover{background:var(--btn-dark-hover)}
+.grad{background:linear-gradient(100deg,#7FE3D6 0%,#2FB3A5 55%,#8FB4E8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.02em}
+.nav-links{display:flex;gap:26px;font-size:14px;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+
+/* theme toggle */
+.theme{display:flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.theme button{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:var(--soft);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.theme button:hover{color:var(--ink)}
+.theme button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--border)}
+.nav-right{display:flex;align-items:center;gap:10px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(60% 70% at 85% 30%, rgba(47,179,165,.22), transparent 60%),
+  radial-gradient(40% 50% at 10% 0%, rgba(120,150,220,.18), transparent 60%),
+  var(--navy-deep);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:96px 0 112px}
+.hero h1{font-size:clamp(42px,5vw,66px);line-height:.98;font-weight:900}
+.hero .lede{font-size:19px;line-height:1.6;color:#C3CCDA;max-width:520px;margin:26px 0 32px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .note{margin-top:22px;font-size:14px;color:#9AA7BC}
+.hero .note b{color:#fff;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.langs span{font-size:12px;font-weight:600;color:#C9D3E2;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px}
+
+/* app mock */
+.mock-wrap{position:relative}
+.mock{background:linear-gradient(180deg,#1A2C4B,#14243F);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(95,208,194,.06);display:grid;grid-template-columns:132px 1fr;overflow:hidden;min-height:390px}
+.mock-side{background:rgba(0,0,0,.18);padding:16px 10px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#9AA7BC}
+.mock-side .brand{display:flex;align-items:center;gap:6px;font-family:Archivo,sans-serif;font-weight:800;color:#fff;font-size:12.5px;margin:0 0 14px 6px}
+.mock-side span{padding:7px 10px;border-radius:8px}
+.mock-side .on{background:rgba(95,208,194,.14);color:#fff}
+.mock-main{padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mock-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.live{font-size:11px;color:#7FE3D6;background:rgba(95,208,194,.12);padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.live i{width:6px;height:6px;border-radius:50%;background:#5FD0C2;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.feed{display:flex;flex-direction:column;gap:7px}
+.row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:9px 10px;font-size:12.5px}
+.row .lg{font-size:10px;font-weight:700;color:#C9D3E2;background:rgba(255,255,255,.08);border-radius:6px;text-align:center;padding:3px 0}
+.row .t{min-width:0}
+.row .t b{display:block;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{color:#8E9BB1;font-size:11.5px}
+.tag{font-size:11px;font-weight:600;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.tag.ok{background:rgba(95,208,194,.14);color:#7FE3D6}
+.tag.team{background:rgba(251,200,120,.14);color:#F6C98A}
+.tag.wait{background:rgba(255,255,255,.07);color:#9AA7BC}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.stats div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;font-size:11px;color:#8E9BB1}
+.stats b{display:block;font-family:Archivo,sans-serif;font-size:17px;color:#fff;font-weight:800}
+.chip{position:absolute;background:rgba(19,35,63,.92);border:1px solid rgba(95,208,194,.25);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);font-size:11px;color:#9AA7BC}
+.chip b{display:block;font-family:Archivo,sans-serif;font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.chip-a{top:-22px;right:-18px}
+.chip-b{bottom:34px;left:-26px;display:flex;align-items:center;gap:10px}
+.chip-b .dot{width:30px;height:30px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
+.chip-b b{font-size:14px}
+.mock-cap{text-align:center;font-size:12px;color:#7C8AA2;margin-top:36px}
+
+/* sections */
+section{scroll-margin-top:72px}
+.sec{padding:104px 0}
+.sec-head{max-width:660px;margin-bottom:48px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec h2{font-size:clamp(34px,4.2vw,50px);line-height:1.05;font-weight:800}
+.sec-head p{font-size:18px;color:var(--muted);margin:16px 0 0}
+
+.video{border-radius:22px;overflow:hidden;background:var(--navy);box-shadow:0 30px 70px -30px rgba(19,35,63,.5)}
+.video video{display:block;width:100%;aspect-ratio:16/9}
+
+/* inside the app (dark) */
+.dark{background:radial-gradient(50% 60% at 50% 0%, rgba(47,179,165,.16), transparent 70%),var(--navy-deep);color:#fff}
+.dark .sec-head p{color:#C3CCDA}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:600 14px Inter,sans-serif;color:#C3CCDA;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px;transition:background-color .15s ease,color .15s ease}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.panel{background:var(--surface);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);min-height:340px}
+.panel[hidden]{display:none}
+.report-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:18px}
+.report-head b{font-family:Archivo,sans-serif;font-size:18px}
+.report-head span{font-size:13px;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--soft)}
+.kpi b{display:block;font-family:Archivo,sans-serif;font-size:26px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.kpi.hi{background:linear-gradient(135deg,var(--navy),#1E3A62);border-color:transparent;color:#C3CCDA}
+.kpi.hi b{color:#fff}
+.todo{display:flex;flex-direction:column;gap:10px}
+.todo div{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:14px}
+.todo small{color:var(--soft);display:block;font-size:13px}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.pill.urgent{background:var(--urgent-bg);color:var(--urgent)}
+.pill.team{background:var(--amber-bg);color:var(--amber)}
+.pill.ok{background:var(--mint);color:var(--teal-dark)}
+.thread{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bubble{border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.6}
+.bubble.in{background:var(--surface-2)}
+.bubble.out{background:var(--out-bg);border:1px solid var(--out-border)}
+.bubble h4{margin:0 0 8px;font:600 12px Inter,sans-serif;color:var(--soft);text-transform:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--step-num);color:#fff;font:800 15px Archivo,sans-serif;margin-bottom:18px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{margin:0;font-size:15px;color:var(--muted)}
+
+/* safety */
+.safe{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:start}
+.safe-list{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.safe-list>div{display:flex;gap:14px}
+.safe-list svg{flex:none;margin-top:2px}
+.safe-list h3{font-size:18px;margin-bottom:4px}
+.safe-list p{margin:0;font-size:15px;color:var(--muted)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:22px}
+.plan h3{font-size:22px}
+.plan .badge{position:absolute;top:-13px;right:22px;font-size:12px;font-weight:600;background:var(--surface);color:var(--teal-dark);border:1px solid var(--out-border);border-radius:999px;padding:5px 12px}
+.price{display:flex;align-items:baseline;gap:8px}
+.price b{font-family:Archivo,sans-serif;font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.price span{font-size:15px;color:var(--soft)}
+.lines{display:flex;flex-direction:column;font-size:15px}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.lines div b{font-weight:600}
+.plan .btn{margin-top:auto}
+.plan.feat{background:linear-gradient(160deg,#1E3A62 0%,var(--navy) 55%,#0F3C45 100%);color:#fff;border-color:transparent;box-shadow:0 40px 80px -40px rgba(19,35,63,.8)}
+.plan.feat .price span,.plan.feat .sub{color:#C3CCDA}
+.plan.feat .lines div{border-color:rgba(255,255,255,.12)}
+.plan.feat .badge{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sub{font-size:14px;color:var(--soft);margin:-12px 0 0}
+.fine{margin:28px auto 0;max-width:760px;text-align:center;font-size:14px;color:var(--soft)}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+details{border-bottom:1px solid var(--border)}
+details:first-of-type{border-top:1px solid var(--border)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:700 18px Archivo,sans-serif;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex:none;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg) translateY(-4px);transition:transform .2s ease}
+details[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+details p{margin:0 0 22px;color:var(--muted);max-width:680px}
+
+/* final cta */
+.cta{border-radius:28px;padding:64px 48px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;background:radial-gradient(60% 120% at 100% 0%, rgba(47,179,165,.35), transparent 60%),var(--navy);color:#fff;border:1px solid rgba(255,255,255,.08)}
+.cta h2{font-size:clamp(30px,3.6vw,44px);font-weight:900;line-height:1.05}
+.cta p{margin:10px 0 0;color:#C3CCDA}
+footer{border-top:1px solid var(--border);margin-top:96px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px;font-size:14px;color:var(--soft)}
+footer a{color:var(--teal-dark)}
+
+/* hero entrance: one orchestrated moment */
+.feed .row{animation:rowIn .5s cubic-bezier(.2,.8,.2,1) both}
+.feed .row:nth-child(1){animation-delay:.25s}.feed .row:nth-child(2){animation-delay:.45s}.feed .row:nth-child(3){animation-delay:.65s}.feed .row:nth-child(4){animation-delay:.85s}.feed .row:nth-child(5){animation-delay:1.05s}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;padding:64px 0 96px}
+  .steps{grid-template-columns:1fr 1fr}
+  .safe{grid-template-columns:1fr;gap:32px}
+  .plans{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+@media (max-width:620px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .sec{padding:72px 0}
+  .mock{grid-template-columns:1fr}
+  .mock-side{display:none}
+  .chip-a{right:-6px;top:-30px}.chip-b{left:-6px;bottom:28px}
+  .steps,.safe-list,.thread{grid-template-columns:1fr}
+  .panel{padding:20px}
+  .todo div{grid-template-columns:1fr auto}
+  .todo div svg{display:none}
+  .cta{padding:44px 26px}
+}
+@media (max-width:480px){.nav-right .btn{display:none}}
 </style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #13233F; background: #F6F7F4; min-height: 100vh">
 
-<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-  <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #13233F">
-    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#13233F" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cx="16" cy="16" r="8.5"></circle><path d="M16 1.5v6M16 24.5v6M1.5 16h6M24.5 16h6M5.7 5.7l4.3 4.3M22 22l4.3 4.3M26.3 5.7L22 10M10 22l-4.3 4.3"></path></g><ellipse cx="16" cy="16" rx="3.2" ry="8.5" fill="none" stroke="#0E7A70" stroke-width="2.4"></ellipse></svg>
-    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">Meridian Helm</span>
-  </a>
-  <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
-    <a href="#how" style="color: #3B4658; text-decoration: none">How it works</a>
-    <a href="#pricing" style="color: #3B4658; text-decoration: none">Pricing</a>
-    <a href="#faq" style="color: #3B4658; text-decoration: none">FAQ</a>
-    <a href="#pricing" style="background: #13233F; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Get started</a>
-  </nav>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Meridian Helm home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cx="16" cy="16" r="8.5"/><path d="M16 1.5v6M16 24.5v6M1.5 16h6M24.5 16h6M5.7 5.7l4.3 4.3M22 22l4.3 4.3M26.3 5.7L22 10M10 22l-4.3 4.3"/></g><ellipse cx="16" cy="16" rx="3.2" ry="8.5" fill="none" stroke="#0E7A70" stroke-width="2.4"/></svg>
+      Meridian Helm
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#video">Video</a>
+      <a href="#inside">The app</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <div class="theme" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light mode" title="Light"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark mode" title="Dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button type="button" data-theme-set="system" aria-pressed="false" aria-label="Match system" title="System"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+      </div>
+      <a class="btn btn-dark" href="#pricing">Get started</a>
+    </div>
+  </div>
 </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-  <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-    <span style="align-self: flex-start; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0E5E57; background: #DDEDEA; padding: 8px 12px; border-radius: 999px">Customer support for Shopify stores</span>
-    <h1 style="margin: 0; font-size: 64px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700">Your inbox, answered.<br>Your hard cases, handled.</h1>
-    <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #3B4658; max-width: 560px">Meridian Helm answers your store's support emails using a proven support playbook. Routine questions get a reply within hours. Refunds, chargebacks and tricky cases go to a real person on our team.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-      <a href="#pricing" style="background: #0E7A70; color: #FFFFFF; text-decoration: none; padding: 16px 26px; border-radius: 12px; font-weight: 600; font-size: 16px; min-height: 44px; box-sizing: border-box">See plans and buy</a>
-      <a href="#how" style="background: #FFFFFF; color: #13233F; text-decoration: none; padding: 16px 26px; border-radius: 12px; font-weight: 600; font-size: 16px; border: 1px solid #D5DBD8; min-height: 44px; box-sizing: border-box">How it works</a>
-    </div>
-    <p style="margin: 0; font-size: 14px; color: #556176">No sales calls. Buy online, connect your store, go live.</p>
-  </div>
-  <div style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E6E3; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 48px -24px rgba(18,32,30,0.18)">
-    <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid #EEF1EF">
-      <span style="font-weight: 600; font-size: 15px">Support inbox</span>
-      <span style="font-size: 13px; color: #556176">Today</span>
-    </div>
-    <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: #F6F7F4">
-      <div style="min-width: 0"><div style="font-weight: 600; font-size: 14px">Where is my order?</div><div style="font-size: 13px; color: #556176">Tracking link sent</div></div>
-      <span style="flex: none; font-size: 12px; font-weight: 600; color: #0E5E57; background: #DDEDEA; padding: 6px 10px; border-radius: 999px">Answered</span>
-    </div>
-    <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: #F6F7F4">
-      <div style="min-width: 0"><div style="font-weight: 600; font-size: 14px">Can I still cancel?</div><div style="font-size: 13px; color: #556176">Store policy applied</div></div>
-      <span style="flex: none; font-size: 12px; font-weight: 600; color: #0E5E57; background: #DDEDEA; padding: 6px 10px; border-radius: 999px">Answered</span>
-    </div>
-    <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: #F6F7F4">
-      <div style="min-width: 0"><div style="font-weight: 600; font-size: 14px">Item arrived damaged</div><div style="font-size: 13px; color: #556176">Draft ready, photos requested</div></div>
-      <span style="flex: none; font-size: 12px; font-weight: 600; color: #8A4B08; background: #FBEBD3; padding: 6px 10px; border-radius: 999px">Our team</span>
-    </div>
-    <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: #F6F7F4">
-      <div style="min-width: 0"><div style="font-weight: 600; font-size: 14px">Chargeback opened</div><div style="font-size: 13px; color: #556176">Flagged as urgent</div></div>
-      <span style="flex: none; font-size: 12px; font-weight: 600; color: #8A4B08; background: #FBEBD3; padding: 6px 10px; border-radius: 999px">Our team</span>
-    </div>
-  </div>
-</section>
-
-<section id="video" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px">
-  <div style="display: flex; flex-direction: column; gap: 20px">
-    <h2 style="margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em">See how it works in 76 seconds</h2>
-    <video controls playsinline preload="metadata" poster="meridian-helm-poster.jpg" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; background: #13233F; display: block; box-shadow: 0 24px 48px -24px rgba(19,35,63,0.35)" aria-label="Meridian Helm explainer video">
-      <source src="meridian-helm.mp4" type="video/mp4">
-    </video>
-  </div>
-</section>
-
-<section id="how" style="background: #FFFFFF; border-top: 1px solid #E1E6E3; border-bottom: 1px solid #E1E6E3">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
-    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
-      <h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">How it works</h2>
-      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3B4658">Buy online and connect your store with our step-by-step guide. Nothing goes out on its own until you have seen how it answers.</p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-      <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; background: #F6F7F4">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #0E7A70">01</span>
-        <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em">Connect</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4658">After you buy, you get a short guide to link your store's Gmail inbox and your Shopify orders. Shopify access is read-only.</p>
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your inbox, answered.<br><span class="grad">Your hard cases, handled.</span></h1>
+      <p class="lede">Meridian Helm answers your Shopify store's support emails with a proven playbook. Routine questions get a reply within hours. Refunds, chargebacks and tricky cases go to a real person on our team.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#pricing">See plans and buy</a>
+        <a class="btn btn-ghost" href="#video">Watch the 76-second video</a>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; background: #F6F7F4">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #0E7A70">02</span>
-        <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em">Test week</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4658">For the first days every reply is saved as a draft. You read them, edit them and send them yourself.</p>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; background: #F6F7F4">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #0E7A70">03</span>
-        <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em">Go live</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4658">Safe questions like order status and tracking are answered automatically. Everything else waits for a person.</p>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; background: #F6F7F4">
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #0E7A70">04</span>
-        <h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em">Morning report</h3>
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4658">Each morning you get one email: what was answered, which cases need you and what to do in each.</p>
-      </div>
+      <p class="note"><b>No sales calls.</b> Buy online, connect your store, go live.</p>
+      <div class="langs" aria-label="Replies in your customer's language"><span>English</span><span>Deutsch</span><span>Français</span><span>Español</span><span>Italiano</span><span>Nederlands</span><span>Português</span></div>
     </div>
-  </div>
-</section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px">
-  <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-    <h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">Built so nothing goes wrong quietly</h2>
-    <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3B4658">AI does the routine work. The decisions that cost money stay with people.</p>
-  </div>
-  <div style="flex: 2 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-    <div style="display: flex; gap: 16px; align-items: flex-start">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-      <div><h3 style="margin: 0 0 6px; font-size: 18px">No automatic refunds</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4658">Refunds, discounts and replacements are always decided by a person.</p></div>
-    </div>
-    <div style="display: flex; gap: 16px; align-items: flex-start">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
-      <div><h3 style="margin: 0 0 6px; font-size: 18px">Pause with one email</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4658">Send the word PAUSE and nothing more goes out until you say so.</p></div>
-    </div>
-    <div style="display: flex; gap: 16px; align-items: flex-start">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 4h16v16H4z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>
-      <div><h3 style="margin: 0 0 6px; font-size: 18px">Every email on record</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4658">What came in, how it was read and what was sent. You can check any case.</p></div>
-    </div>
-    <div style="display: flex; gap: 16px; align-items: flex-start">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-      <div><h3 style="margin: 0 0 6px; font-size: 18px">Your customers' language</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4658">Replies go out in the language the customer wrote in, in your store's tone.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing" style="background: #13233F; color: #F6F7F4">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
-    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
-      <h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em; color: #FFFFFF">Low setup per store. Then pay per email.</h2>
-      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C3CCDA">A one-time setup, then you only pay for the replies we send and the cases our team handles by hand, billed each month.</p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-      <div style="display: flex; flex-direction: column; gap: 24px; padding: 36px; border-radius: 20px; background: #1C3050; border: 2px solid #0E7A70">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-          <h3 style="margin: 0; font-size: 26px; color: #FFFFFF">Founding partner</h3>
-          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: #DDEDEA; color: #0E5E57; padding: 6px 10px; border-radius: 999px">Only 3 founding spots</span>
+    <div class="mock-wrap">
+      <div class="chip chip-a">Answered today<b>47 emails</b></div>
+      <div class="mock" role="img" aria-label="Example of the Meridian Helm support inbox with demo data">
+        <div class="mock-side">
+          <div class="brand"><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><circle cx="16" cy="16" r="8.5"/><path d="M16 1.5v6M16 24.5v6M1.5 16h6M24.5 16h6"/></g><ellipse cx="16" cy="16" rx="3.2" ry="8.5" fill="none" stroke="#5FD0C2" stroke-width="2.6"/></svg>Meridian</div>
+          <span class="on">Inbox</span><span>Cases</span><span>Morning report</span><span>Billing</span>
         </div>
-        <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.03em">€0.30</span><span style="font-size: 16px; color: #C3CCDA">per email sent</span></div>
-        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #DCE2EC">
-          <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #2E4466"><span>Cases handled by our team</span><span style="font-weight: 600; color: #FFFFFF">€0.50 each</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span>One-time setup, per store</span><span style="font-weight: 600; color: #FFFFFF">€45</span></div>
+        <div class="mock-main">
+          <div class="mock-top">Support inbox <span class="live"><i></i>Live</span></div>
+          <div class="feed">
+            <div class="row"><span class="lg">DE</span><div class="t"><b>Wo ist meine Bestellung?</b><small>Tracking link sent · 2h ago</small></div><span class="tag ok">Answered</span></div>
+            <div class="row"><span class="lg">EN</span><div class="t"><b>Can I still cancel my order?</b><small>Store policy applied · 3h ago</small></div><span class="tag ok">Answered</span></div>
+            <div class="row"><span class="lg">FR</span><div class="t"><b>Article reçu endommagé</b><small>Photos requested, draft ready</small></div><span class="tag team">Our team</span></div>
+            <div class="row"><span class="lg">NL</span><div class="t"><b>Chargeback opened on #4812</b><small>Flagged as urgent</small></div><span class="tag team">Our team</span></div>
+            <div class="row"><span class="lg">IT</span><div class="t"><b>Quando arriva il pacco?</b><small>Reading order history…</small></div><span class="tag wait">In progress</span></div>
+          </div>
+          <div class="stats"><div>First reply<b>2h 10m</b></div><div>Auto-answered<b>81%</b></div><div>Open cases<b>3</b></div></div>
         </div>
-        <a href="https://buy.stripe.com/6oU5kDarfaor9MD4UZdby02" style="margin-top: auto; text-align: center; background: #0E7A70; color: #FFFFFF; text-decoration: none; padding: 16px; border-radius: 12px; font-weight: 600; min-height: 44px; box-sizing: border-box">Buy Founding partner</a>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 24px; padding: 36px; border-radius: 20px; background: #1C3050; border: 1px solid #2E4466">
-        <h3 style="margin: 0; font-size: 26px; color: #FFFFFF">Standard</h3>
-        <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.03em">€0.20</span><span style="font-size: 16px; color: #C3CCDA">per email sent</span></div>
-        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #DCE2EC">
-          <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #2E4466"><span>Cases handled by our team</span><span style="font-weight: 600; color: #FFFFFF">€0.50 each</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span>One-time setup, per store</span><span style="font-weight: 600; color: #FFFFFF">€45</span></div>
-        </div>
-        <a href="https://buy.stripe.com/eVq00j1UJ7cf4sjafjdby03" style="margin-top: auto; text-align: center; background: #FFFFFF; color: #13233F; text-decoration: none; padding: 16px; border-radius: 12px; font-weight: 600; min-height: 44px; box-sizing: border-box">Buy Standard</a>
+      <div class="chip chip-b"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div>Refunds<b>Decided by a person</b></div></div>
+      <p class="mock-cap">Example of the inbox with demo data</p>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="sec">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>See how it works in 76 seconds</h2>
+      <p>From the first customer email to the morning report in your inbox.</p>
+    </div>
+    <div class="video">
+      <video controls playsinline preload="metadata" poster="meridian-helm-poster.jpg" aria-label="Meridian Helm explainer video">
+        <source src="meridian-helm.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="inside" class="sec dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Inside the app</h2>
+      <p>What you actually get each day. Pick a part to see it.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Parts of the app">
+      <button role="tab" id="t-report" aria-controls="p-report" aria-selected="true">Morning report</button>
+      <button role="tab" id="t-reply" aria-controls="p-reply" aria-selected="false" tabindex="-1">A reply</button>
+      <button role="tab" id="t-cases" aria-controls="p-cases" aria-selected="false" tabindex="-1">Cases for you</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-report" aria-labelledby="t-report">
+      <div class="report-head"><b>Your morning report</b><span>Sent at 09:00 · demo data</span></div>
+      <div class="kpis">
+        <div class="kpi hi">Answered yesterday<b>52</b></div>
+        <div class="kpi">Need you<b>2</b></div>
+        <div class="kpi">Handled by our team<b>4</b></div>
+        <div class="kpi">Spam ignored<b>9</b></div>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 24px; padding: 36px; border-radius: 20px; background: #1C3050; border: 1px solid #2E4466">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-          <h3 style="margin: 0; font-size: 26px; color: #FFFFFF">Pro</h3>
-          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: #DDEDEA; color: #0E5E57; padding: 6px 10px; border-radius: 999px">For high-volume stores</span>
-        </div>
-        <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.03em">€0.12</span><span style="font-size: 16px; color: #C3CCDA">per email sent</span></div>
-        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #DCE2EC">
-          <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #2E4466"><span>Cases handled by our team</span><span style="font-weight: 600; color: #FFFFFF">€0.50 each</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><span>One-time setup, per store</span><span style="font-weight: 600; color: #FFFFFF">€55</span></div>
-        </div>
-        <a href="https://buy.stripe.com/28EaEXgPD5473of5Z3dby04" style="margin-top: auto; text-align: center; background: #FFFFFF; color: #13233F; text-decoration: none; padding: 16px; border-radius: 12px; font-weight: 600; min-height: 44px; box-sizing: border-box">Buy Pro</a>
+      <div class="todo">
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A2B1C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Chargeback on order #4812<small>Upload the tracking proof in Shopify before Friday.</small></span><span class="pill urgent">Urgent</span></div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A4B08" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg><span>Refund request, damaged lamp<small>Customer sent photos. Approve or offer a replacement.</small></span><span class="pill team">Your decision</span></div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E5E57" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span>Everything else<small>Order status, tracking, sizes and cancellations inside 24h.</small></span><span class="pill ok">Done</span></div>
       </div>
     </div>
-    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #A9B4C6">Setup includes connecting your inbox and store, adapting the playbook to your policies and a test week with drafts only. Setup is paid by card at checkout; emails and cases are billed at the end of each month.</p>
+
+    <div class="panel" role="tabpanel" id="p-reply" aria-labelledby="t-reply" hidden>
+      <div class="report-head"><b>Order #5120 · Where is my order?</b><span>Answered in 1h 40m · demo data</span></div>
+      <div class="thread">
+        <div class="bubble in"><h4>Customer wrote</h4>Hallo, ich habe vor einer Woche bestellt und noch nichts bekommen. Wo ist mein Paket?</div>
+        <div class="bubble out"><h4>Meridian Helm replied, in German</h4>Hallo Anna, danke für deine Nachricht! Deine Bestellung #5120 ist unterwegs. Hier kannst du sie verfolgen: <u>Sendungsverfolgung</u>. Liebe Grüße, das Team</div>
+      </div>
+      <p style="margin:18px 0 0;font-size:14px;color:var(--soft)">The reply uses the real order data from Shopify and your store's tone. Nothing about refunds or money is ever promised automatically.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-cases" aria-labelledby="t-cases" hidden>
+      <div class="report-head"><b>Cases our team picked up</b><span>This week · demo data</span></div>
+      <div class="todo">
+        <div><span class="pill team">Return</span><span>Wrong size, wants to exchange<small>Return address sent, exchange noted for you.</small></span><span class="pill ok">Closed</span></div>
+        <div><span class="pill urgent">Dispute</span><span>PayPal dispute opened<small>Evidence prepared, waiting for your OK.</small></span><span class="pill team">Waiting</span></div>
+        <div><span class="pill team">Damaged</span><span>Parcel arrived crushed<small>Photos received, refund or replacement is your call.</small></span><span class="pill team">Waiting</span></div>
+      </div>
+      <p style="margin:18px 0 0;font-size:14px;color:var(--soft)">Each case handled by a person costs €0.50. You see every one of them in your report.</p>
+    </div>
   </div>
 </section>
 
-<section id="faq" style="max-width: 880px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 32px">
-  <h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.03em">Questions</h2>
-  <div style="display: flex; flex-direction: column; border-top: 1px solid #D5DBD8">
-    <div style="padding: 24px 0; border-bottom: 1px solid #D5DBD8"><h3 style="margin: 0 0 8px; font-size: 19px">Which email providers do you support?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3B4658">Gmail and Google Workspace today. Other providers are on the way.</p></div>
-    <div style="padding: 24px 0; border-bottom: 1px solid #D5DBD8"><h3 style="margin: 0 0 8px; font-size: 19px">Can it refund or cancel orders?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3B4658">No. Our access to Shopify is read-only. Refunds, cancellations and replacements are handled by a person.</p></div>
-    <div style="padding: 24px 0; border-bottom: 1px solid #D5DBD8"><h3 style="margin: 0 0 8px; font-size: 19px">How fast are emails answered?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3B4658">The inbox is checked every 4 hours. Urgent cases like chargebacks are flagged to our team straight away.</p></div>
-    <div style="padding: 24px 0; border-bottom: 1px solid #D5DBD8"><h3 style="margin: 0 0 8px; font-size: 19px">What counts as a case handled by our team?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3B4658">Any email that needs a person: refunds, returns, damaged items, chargebacks and disputes.</p></div>
-    <div style="padding: 24px 0; border-bottom: 1px solid #D5DBD8"><h3 style="margin: 0 0 8px; font-size: 19px">Can I stop it at any time?</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3B4658">Yes. Email the word PAUSE and nothing else is sent until you write RESUME.</p></div>
+<section id="how" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Four steps and you're live</h2>
+      <p>Nothing goes out on its own until you've seen how it answers.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Connect</h3><p>After you buy, a short guide links your store's inbox and your Shopify orders. Shopify access is read-only.</p></div>
+      <div class="step"><h3>Test week</h3><p>For the first days every reply is saved as a draft. You read, edit and send them yourself.</p></div>
+      <div class="step"><h3>Go live</h3><p>Safe questions like order status and tracking are answered automatically. Everything else waits for a person.</p></div>
+      <div class="step"><h3>Morning report</h3><p>One email each morning: what was answered, which cases need you and what to do in each.</p></div>
+    </div>
   </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto 96px; padding: 0 32px">
-  <div style="background: #DDEDEA; border-radius: 24px; padding: 56px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
-    <div style="flex: 1 1 420px; min-width: 0"><h2 style="margin: 0 0 8px; font-size: 36px; letter-spacing: -0.03em">Hand over your inbox this week.</h2><p style="margin: 0; font-size: 17px; color: #2E3D3A">Buy online and connect your store today. No calls needed.</p></div>
-    <a href="#pricing" style="background: #13233F; color: #FFFFFF; text-decoration: none; padding: 18px 28px; border-radius: 12px; font-weight: 600; font-size: 16px; min-height: 44px; box-sizing: border-box">See plans</a>
+<section class="sec" style="padding-top:0">
+  <div class="wrap safe">
+    <div class="sec-head" style="margin:0">
+      <h2>Built so nothing goes wrong quietly</h2>
+      <p>AI does the routine work. The decisions that cost money stay with people.</p>
+    </div>
+    <div class="safe-list">
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><h3>No automatic refunds</h3><p>Refunds, discounts and replacements are always decided by a person.</p></div></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><div><h3>Pause with one email</h3><p>Send the word PAUSE and nothing more goes out until you say so.</p></div></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><h3>Every email on record</h3><p>What came in, how it was read and what was sent. You can check any case.</p></div></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><h3>Your customers' language</h3><p>Replies go out in the language the customer wrote in, in your store's tone.</p></div></div>
+    </div>
   </div>
 </section>
 
-<footer style="border-top: 1px solid #E1E6E3">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #556176">
+<section id="pricing" class="sec" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>Low setup per store. Then pay per email.</h2>
+      <p>A one-time setup, then you only pay for the replies we send and the cases our team handles, billed each month.</p>
+    </div>
+    <div class="plans">
+      <div class="plan feat">
+        <span class="badge">Only 3 founding spots</span>
+        <h3>Founding partner</h3>
+        <p class="sub">For the first stores that join.</p>
+        <div class="price"><b>€0.30</b><span>per email sent</span></div>
+        <div class="lines"><div><span>Cases handled by our team</span><b>€0.50 each</b></div><div><span>One-time setup, per store</span><b>€45</b></div></div>
+        <a class="btn btn-primary" href="https://buy.stripe.com/6oU5kDarfaor9MD4UZdby02">Buy Founding partner</a>
+      </div>
+      <div class="plan">
+        <h3>Standard</h3>
+        <p class="sub">For most stores.</p>
+        <div class="price"><b>€0.20</b><span>per email sent</span></div>
+        <div class="lines"><div><span>Cases handled by our team</span><b>€0.50 each</b></div><div><span>One-time setup, per store</span><b>€45</b></div></div>
+        <a class="btn btn-dark" href="https://buy.stripe.com/eVq00j1UJ7cf4sjafjdby03">Buy Standard</a>
+      </div>
+      <div class="plan">
+        <span class="badge">For high-volume stores</span>
+        <h3>Pro</h3>
+        <p class="sub">The lowest price per email.</p>
+        <div class="price"><b>€0.12</b><span>per email sent</span></div>
+        <div class="lines"><div><span>Cases handled by our team</span><b>€0.50 each</b></div><div><span>One-time setup, per store</span><b>€55</b></div></div>
+        <a class="btn btn-dark" href="https://buy.stripe.com/28EaEXgPD5473of5Z3dby04">Buy Pro</a>
+      </div>
+    </div>
+    <p class="fine">Setup includes connecting your inbox and store, adapting the playbook to your policies and a test week with drafts only. Setup is paid by card at checkout; emails and cases are billed at the end of each month.</p>
+  </div>
+</section>
+
+<section id="faq" class="sec">
+  <div class="wrap">
+    <div class="sec-head center"><h2>Questions</h2></div>
+    <div class="faq">
+      <details><summary>Which email providers do you support?</summary><p>Gmail and Google Workspace today. Other providers are on the way.</p></details>
+      <details><summary>Can it refund or cancel orders?</summary><p>No. Our access to Shopify is read-only. Refunds, cancellations and replacements are handled by a person.</p></details>
+      <details><summary>How fast are emails answered?</summary><p>The inbox is checked every 4 hours. Urgent cases like chargebacks are flagged to our team straight away.</p></details>
+      <details><summary>What counts as a case handled by our team?</summary><p>Any email that needs a person: refunds, returns, damaged items, chargebacks and disputes.</p></details>
+      <details><summary>Can I stop it at any time?</summary><p>Yes. Email the word PAUSE and nothing else is sent until you write RESUME.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta">
+    <div><h2>Hand over your inbox this week.</h2><p>Buy online and connect your store today. No calls needed.</p></div>
+    <a class="btn btn-primary" href="#pricing">See plans</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
     <span>© 2026 Meridian Helm</span>
     <a href="mailto:meridianhelmsupport@gmail.com">meridianhelmsupport@gmail.com</a>
   </div>
 </footer>
 
-</div>
+<script>
+(function(){
+  var root=document.documentElement, btns=[].slice.call(document.querySelectorAll('[data-theme-set]'));
+  function current(){return root.getAttribute('data-theme')||'system'}
+  function paint(){var c=current();btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===c)})}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.themeSet;
+    if(v==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',v);
+    try{localStorage.setItem('mh-theme',v)}catch(e){}
+    paint();
+  })});
+  paint();
+})();
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(t){
+    tabs.forEach(function(x){
+      var on=x===t;
+      x.setAttribute('aria-selected',on);
+      x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!d)return;
+      var n=tabs[(i+d+tabs.length)%tabs.length];select(n);n.focus();e.preventDefault();
+    });
+  });
+})();
+</script>
 </body>
 </html>
