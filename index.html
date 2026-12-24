@@ -90,36 +90,28 @@ header{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter
 
 /* app mock */
 .mock-wrap{position:relative}
-.mock{background:linear-gradient(180deg,#1A2C4B,#14243F);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(95,208,194,.06);display:grid;grid-template-columns:132px 1fr;overflow:hidden;min-height:390px}
-.mock-side{background:rgba(0,0,0,.18);padding:16px 10px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#9AA7BC}
-.mock-side .brand{display:flex;align-items:center;gap:6px;font-family:Archivo,sans-serif;font-weight:800;color:#fff;font-size:12.5px;margin:0 0 14px 6px}
-.mock-side span{padding:7px 10px;border-radius:8px}
-.mock-side .on{background:rgba(95,208,194,.14);color:#fff}
-.mock-main{padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.mock-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
-.live{font-size:11px;color:#7FE3D6;background:rgba(95,208,194,.12);padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
-.live i{width:6px;height:6px;border-radius:50%;background:#5FD0C2;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.3}}
-.feed{display:flex;flex-direction:column;gap:7px}
-.row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:9px 10px;font-size:12.5px}
-.row .lg{font-size:10px;font-weight:700;color:#C9D3E2;background:rgba(255,255,255,.08);border-radius:6px;text-align:center;padding:3px 0}
+.mock{background:linear-gradient(180deg,#1A2C4B,#14243F);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);padding:16px;display:grid;gap:12px}
+.auto{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;font-size:14px}
+.row .lg{font-size:11px;font-weight:700;color:#C9D3E2;background:rgba(255,255,255,.08);border-radius:6px;text-align:center;padding:3px 0}
 .row .t{min-width:0}
-.row .t b{display:block;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .t small{color:#8E9BB1;font-size:11.5px}
-.tag{font-size:11px;font-weight:600;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.row .t b{display:block;font-weight:600;color:#fff}
+.row .t small{color:#A3B0C4;font-size:13px}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .tag.ok{background:rgba(95,208,194,.14);color:#7FE3D6}
-.tag.team{background:rgba(251,200,120,.14);color:#F6C98A}
-.tag.wait{background:rgba(255,255,255,.07);color:#9AA7BC}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
-.stats div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;font-size:11px;color:#8E9BB1}
-.stats b{display:block;font-family:Archivo,sans-serif;font-size:17px;color:#fff;font-weight:800}
-.chip{position:absolute;background:rgba(19,35,63,.92);border:1px solid rgba(95,208,194,.25);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);font-size:11px;color:#9AA7BC}
-.chip b{display:block;font-family:Archivo,sans-serif;font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em}
-.chip-a{top:-22px;right:-18px}
-.chip-b{bottom:34px;left:-26px;display:flex;align-items:center;gap:10px}
-.chip-b .dot{width:30px;height:30px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
-.chip-b b{font-size:14px}
-.mock-cap{text-align:center;font-size:12px;color:#7C8AA2;margin-top:36px}
+.tag.team{background:#FBEBD3;color:#8A4B08}
+.hard{background:#fff;color:#13233F;border-radius:14px;padding:18px 20px 16px;font-size:14px;line-height:1.55;display:grid;gap:12px}
+.hard p,.hard dl,.hard dd{margin:0}
+.hard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hard-top b{display:block;font:800 18px Archivo,sans-serif;letter-spacing:-.02em}
+.hard small{color:#556176;font-size:13px}
+.said{background:#F1F4F4;border-radius:4px 12px 12px 12px;padding:10px 14px;max-width:88%}
+.said.mine{background:#E3F2EF;border-radius:12px 4px 12px 12px;justify-self:end}
+.hard dl{display:flex;flex-wrap:wrap;gap:6px 26px;border:solid #E4E8E6;border-width:1px 0;padding:10px 0}
+.hard dt{font-size:12px;color:#556176}.hard dd{font-weight:600}
+.hard-end{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.send{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;font-weight:600;border-radius:10px;padding:9px 16px}
+.mock-cap{text-align:center;font-size:12px;color:#8E9BB1;margin-top:18px}
 
 /* sections */
 section{scroll-margin-top:72px}
@@ -143,11 +135,6 @@ section{scroll-margin-top:72px}
 .report-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:18px}
 .report-head b{font-family:Archivo,sans-serif;font-size:18px}
 .report-head span{font-size:13px;color:var(--soft)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.kpi{border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--soft)}
-.kpi b{display:block;font-family:Archivo,sans-serif;font-size:26px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
-.kpi.hi{background:linear-gradient(135deg,var(--navy),#1E3A62);border-color:transparent;color:#C3CCDA}
-.kpi.hi b{color:#fff}
 .todo{display:flex;flex-direction:column;gap:10px}
 .todo div{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:14px}
 .todo small{color:var(--soft);display:block;font-size:13px}
@@ -160,6 +147,11 @@ section{scroll-margin-top:72px}
 .bubble.in{background:var(--surface-2)}
 .bubble.out{background:var(--out-bg);border:1px solid var(--out-border)}
 .bubble h4{margin:0 0 8px;font:600 12px Inter,sans-serif;color:var(--soft);text-transform:none}
+
+.under{margin:18px 0 0;font-size:14px;color:var(--soft)}
+.letter{max-width:560px;font-size:15px}
+.letter p{margin:0 0 10px}.letter ul{margin:0 0 18px;padding-left:20px}
+.letter h3{font-size:17px;margin:0 0 2px}.letter h3+p{color:var(--soft)}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
@@ -214,8 +206,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 footer a{color:var(--teal-dark)}
 
 /* hero entrance: one orchestrated moment */
-.feed .row{animation:rowIn .5s cubic-bezier(.2,.8,.2,1) both}
-.feed .row:nth-child(1){animation-delay:.25s}.feed .row:nth-child(2){animation-delay:.45s}.feed .row:nth-child(3){animation-delay:.65s}.feed .row:nth-child(4){animation-delay:.85s}.feed .row:nth-child(5){animation-delay:1.05s}
+.mock .row,.mock .hard{animation:rowIn .5s cubic-bezier(.2,.8,.2,1) both}
+.mock .row:nth-child(1){animation-delay:.2s}.mock .row:nth-child(2){animation-delay:.4s}.mock .hard{animation-delay:.7s}
 @keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
@@ -224,19 +216,18 @@ footer a{color:var(--teal-dark)}
   .steps{grid-template-columns:1fr 1fr}
   .safe{grid-template-columns:1fr;gap:32px}
   .plans{grid-template-columns:1fr}
-  .kpis{grid-template-columns:1fr 1fr}
-  .nav-links{display:none}
+    .nav-links{display:none}
 }
 @media (max-width:620px){
   .wrap{padding-left:20px;padding-right:20px}
   .sec{padding:72px 0}
-  .mock{grid-template-columns:1fr}
-  .mock-side{display:none}
-  .chip-a{right:-6px;top:-30px}.chip-b{left:-6px;bottom:28px}
+  .mock{padding:12px}
+ .said{max-width:96%}
   .steps,.safe-list,.thread{grid-template-columns:1fr}
   .panel{padding:20px}
-  .todo div{grid-template-columns:1fr auto}
-  .todo div svg{display:none}
+  .todo div{grid-template-columns:1fr auto;gap:10px}
+  .todo .pill{justify-self:start}.todo .pill:last-child{grid-row:1;grid-column:2}
+  .todo div>span:nth-child(2){grid-column:1/-1}
   .cta{padding:44px 26px}
 }
 @media (max-width:480px){.nav-right .btn{display:none}}
@@ -252,7 +243,7 @@ footer a{color:var(--teal-dark)}
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#video">Video</a>
-      <a href="#inside">The app</a>
+      <a href="#inside">What you get</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
@@ -283,26 +274,20 @@ footer a{color:var(--teal-dark)}
     </div>
 
     <div class="mock-wrap">
-      <div class="chip chip-a">Answered today<b>47 emails</b></div>
-      <div class="mock" role="img" aria-label="Example of the Meridian Helm support inbox with demo data">
-        <div class="mock-side">
-          <div class="brand"><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><circle cx="16" cy="16" r="8.5"/><path d="M16 1.5v6M16 24.5v6M1.5 16h6M24.5 16h6"/></g><ellipse cx="16" cy="16" rx="3.2" ry="8.5" fill="none" stroke="#5FD0C2" stroke-width="2.6"/></svg>Meridian</div>
-          <span class="on">Inbox</span><span>Cases</span><span>Morning report</span><span>Billing</span>
+      <div class="mock" role="img" aria-label="Example with demo data: two routine emails answered automatically and a damaged item handled by a person">
+        <div class="auto">
+          <div class="row"><span class="lg">DE</span><div class="t"><b>Wo ist meine Bestellung?</b><small>Tracking link sent</small></div><span class="tag ok">Answered</span></div>
+          <div class="row"><span class="lg">EN</span><div class="t"><b>When will my order arrive?</b><small>Delivery time from your store policy</small></div><span class="tag ok">Answered</span></div>
         </div>
-        <div class="mock-main">
-          <div class="mock-top">Support inbox <span class="live"><i></i>Live</span></div>
-          <div class="feed">
-            <div class="row"><span class="lg">DE</span><div class="t"><b>Wo ist meine Bestellung?</b><small>Tracking link sent · 2h ago</small></div><span class="tag ok">Answered</span></div>
-            <div class="row"><span class="lg">EN</span><div class="t"><b>Can I still cancel my order?</b><small>Store policy applied · 3h ago</small></div><span class="tag ok">Answered</span></div>
-            <div class="row"><span class="lg">FR</span><div class="t"><b>Article reçu endommagé</b><small>Photos requested, draft ready</small></div><span class="tag team">Our team</span></div>
-            <div class="row"><span class="lg">NL</span><div class="t"><b>Chargeback opened on #4812</b><small>Flagged as urgent</small></div><span class="tag team">Our team</span></div>
-            <div class="row"><span class="lg">IT</span><div class="t"><b>Quando arriva il pacco?</b><small>Reading order history…</small></div><span class="tag wait">In progress</span></div>
-          </div>
-          <div class="stats"><div>First reply<b>2h 10m</b></div><div>Auto-answered<b>81%</b></div><div>Open cases<b>3</b></div></div>
+        <div class="hard">
+          <div class="hard-top"><div><b>Anna Berg</b><small>Damaged item</small></div><span class="tag team">With our team</span></div>
+          <p class="said">Hi, my lamp arrived broken, see the photos. What can we do?</p>
+          <dl><div><dt>Order</dt><dd>#5120, €89.90</dd></div><div><dt>Items</dt><dd>1 × Nord lamp, black</dd></div><div><dt>Status</dt><dd>Delivered 12 Dec</dd></div></dl>
+          <p class="said mine">Hi Anna, thank you for the photos, and sorry about the lamp. Would you prefer a new one or another solution? We'll sort it out for you.</p>
+          <div class="hard-end"><span class="send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Approve and send</span><small>A person reads it before it goes out</small></div>
         </div>
       </div>
-      <div class="chip chip-b"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div>Refunds<b>Decided by a person</b></div></div>
-      <p class="mock-cap">Example of the inbox with demo data</p>
+      <p class="mock-cap">Example with demo data</p>
     </div>
   </div>
 </section>
@@ -324,47 +309,46 @@ footer a{color:var(--teal-dark)}
 <section id="inside" class="sec dark">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Inside the app</h2>
-      <p>What you actually get each day. Pick a part to see it.</p>
+      <h2>Nothing to install, nothing to learn</h2>
+      <p>We work in your own support inbox, so every reply is there for you to see. You get one short email a day.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Parts of the app">
-      <button role="tab" id="t-report" aria-controls="p-report" aria-selected="true">Morning report</button>
-      <button role="tab" id="t-reply" aria-controls="p-reply" aria-selected="false" tabindex="-1">A reply</button>
-      <button role="tab" id="t-cases" aria-controls="p-cases" aria-selected="false" tabindex="-1">Cases for you</button>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-report" aria-labelledby="t-report">
-      <div class="report-head"><b>Your morning report</b><span>Sent at 09:00 · demo data</span></div>
-      <div class="kpis">
-        <div class="kpi hi">Answered yesterday<b>52</b></div>
-        <div class="kpi">Need you<b>2</b></div>
-        <div class="kpi">Handled by our team<b>4</b></div>
-        <div class="kpi">Spam ignored<b>9</b></div>
-      </div>
-      <div class="todo">
-        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A2B1C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Chargeback on order #4812<small>Upload the tracking proof in Shopify before Friday.</small></span><span class="pill urgent">Urgent</span></div>
-        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A4B08" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg><span>Refund request, damaged lamp<small>Customer sent photos. Approve or offer a replacement.</small></span><span class="pill team">Your decision</span></div>
-        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E5E57" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg><span>Everything else<small>Order status, tracking, sizes and cancellations inside 24h.</small></span><span class="pill ok">Done</span></div>
-      </div>
+    <div class="tabs" role="tablist" aria-label="What we do with your emails">
+      <button role="tab" id="t-reply" aria-controls="p-reply" aria-selected="true">Routine questions</button>
+      <button role="tab" id="t-cases" aria-controls="p-cases" aria-selected="false" tabindex="-1">Hard cases</button>
+      <button role="tab" id="t-report" aria-controls="p-report" aria-selected="false" tabindex="-1">Your morning email</button>
     </div>
 
-    <div class="panel" role="tabpanel" id="p-reply" aria-labelledby="t-reply" hidden>
-      <div class="report-head"><b>Order #5120 · Where is my order?</b><span>Answered in 1h 40m · demo data</span></div>
+    <div class="panel" role="tabpanel" id="p-reply" aria-labelledby="t-reply">
+      <div class="report-head"><b>Where is my order?</b><span>Answered automatically, demo data</span></div>
       <div class="thread">
-        <div class="bubble in"><h4>Customer wrote</h4>Hallo, ich habe vor einer Woche bestellt und noch nichts bekommen. Wo ist mein Paket?</div>
-        <div class="bubble out"><h4>Meridian Helm replied, in German</h4>Hallo Anna, danke für deine Nachricht! Deine Bestellung #5120 ist unterwegs. Hier kannst du sie verfolgen: <u>Sendungsverfolgung</u>. Liebe Grüße, das Team</div>
+        <div class="bubble in"><h4>Your customer writes, in German</h4>Hallo, ich habe vor einer Woche bestellt und noch nichts bekommen. Wo ist mein Paket?</div>
+        <div class="bubble out"><h4>We reply from your support address</h4>Hallo Lena, danke für deine Nachricht! Deine Bestellung #5133 ist unterwegs. Hier kannst du sie verfolgen: <u>Sendungsverfolgung</u>. Liebe Grüße, das Team</div>
       </div>
-      <p style="margin:18px 0 0;font-size:14px;color:var(--soft)">The reply uses the real order data from Shopify and your store's tone. Nothing about refunds or money is ever promised automatically.</p>
+      <p class="under">We look up the real order in Shopify first. If anything is unclear, or money is involved, a person takes over.</p>
     </div>
 
     <div class="panel" role="tabpanel" id="p-cases" aria-labelledby="t-cases" hidden>
-      <div class="report-head"><b>Cases our team picked up</b><span>This week · demo data</span></div>
+      <div class="report-head"><b>Cases our team handles</b><span>Demo data</span></div>
       <div class="todo">
-        <div><span class="pill team">Return</span><span>Wrong size, wants to exchange<small>Return address sent, exchange noted for you.</small></span><span class="pill ok">Closed</span></div>
-        <div><span class="pill urgent">Dispute</span><span>PayPal dispute opened<small>Evidence prepared, waiting for your OK.</small></span><span class="pill team">Waiting</span></div>
-        <div><span class="pill team">Damaged</span><span>Parcel arrived crushed<small>Photos received, refund or replacement is your call.</small></span><span class="pill team">Waiting</span></div>
+        <div><span class="pill team">Exchange</span><span>Wrong size, wants a bigger one<small>A person checks the order and your policy, then replies.</small></span><span class="pill ok">Our team</span></div>
+        <div><span class="pill urgent">Chargeback</span><span>Payment dispute on order #4812<small>Flagged as urgent and passed to our team straight away.</small></span><span class="pill ok">Our team</span></div>
+        <div><span class="pill team">Refund</span><span>Customer wants all the money back<small>We ask you first. Nothing is promised until you agree.</small></span><span class="pill team">Your OK</span></div>
       </div>
-      <p style="margin:18px 0 0;font-size:14px;color:var(--soft)">Each case handled by a person costs €0.50. You see every one of them in your report.</p>
+      <p class="under">Each case handled by a person costs €0.50. You only step in when a full refund needs your OK.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-report" aria-labelledby="t-report" hidden>
+      <div class="report-head"><b>Luna Home: 1 refund needs your OK</b><span>In your inbox at 09:00, demo data</span></div>
+      <div class="letter">
+        <p>Good morning! Here is <b>Luna Home</b> on 23 December.</p>
+        <ul><li>18 emails sent to your customers</li><li>4 conversations passed to our team</li><li>9 emails ignored (spam and notifications)</li></ul>
+        <h3>Needs your OK</h3>
+        <p>Reply to this email and tell us if you agree. We won't promise the refund before that.</p>
+        <ul><li>Full refund, #5120</li></ul>
+        <h3>Our team is on it</h3>
+        <p>Nothing for you to do here.</p>
+        <ul><li>Chargeback, #4812 (urgent)</li><li>Exchange, #5098</li></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -379,7 +363,7 @@ footer a{color:var(--teal-dark)}
       <div class="step"><h3>Connect</h3><p>After you buy, a short guide links your store's inbox and your Shopify orders. Shopify access is read-only.</p></div>
       <div class="step"><h3>Test week</h3><p>For the first days every reply is saved as a draft. You read, edit and send them yourself.</p></div>
       <div class="step"><h3>Go live</h3><p>Safe questions like order status and tracking are answered automatically. Everything else waits for a person.</p></div>
-      <div class="step"><h3>Morning report</h3><p>One email each morning: what was answered, which cases need you and what to do in each.</p></div>
+      <div class="step"><h3>Get one email a day</h3><p>Every morning: what was answered, what our team is handling and what needs your OK.</p></div>
     </div>
   </div>
 </section>
@@ -392,8 +376,8 @@ footer a{color:var(--teal-dark)}
     </div>
     <div class="safe-list">
       <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><h3>No automatic refunds</h3><p>Refunds, discounts and replacements are always decided by a person.</p></div></div>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><div><h3>Pause with one email</h3><p>Send the word PAUSE and nothing more goes out until you say so.</p></div></div>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><h3>Every email on record</h3><p>What came in, how it was read and what was sent. You can check any case.</p></div></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><div><h3>Pause any time</h3><p>Tell us to stop and nothing more goes out until you say so.</p></div></div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><div><h3>Every email on record</h3><p>What came in, how it was read and what was sent. Ask us about any case.</p></div></div>
       <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A70" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><h3>Your customers' language</h3><p>Replies go out in the language the customer wrote in, in your store's tone.</p></div></div>
     </div>
   </div>
@@ -438,11 +422,12 @@ footer a{color:var(--teal-dark)}
   <div class="wrap">
     <div class="sec-head center"><h2>Questions</h2></div>
     <div class="faq">
+      <details><summary>Do I get a login or an app?</summary><p>You don't need one. We reply from your own support inbox, so you can read every reply in Gmail, and you get a summary by email every morning.</p></details>
       <details><summary>Which email providers do you support?</summary><p>Gmail and Google Workspace today. Other providers are on the way.</p></details>
       <details><summary>Can it refund or cancel orders?</summary><p>No. Our access to Shopify is read-only. Refunds, cancellations and replacements are handled by a person.</p></details>
       <details><summary>How fast are emails answered?</summary><p>The inbox is checked every 4 hours. Urgent cases like chargebacks are flagged to our team straight away.</p></details>
       <details><summary>What counts as a case handled by our team?</summary><p>Any email that needs a person: refunds, returns, damaged items, chargebacks and disputes.</p></details>
-      <details><summary>Can I stop it at any time?</summary><p>Yes. Email the word PAUSE and nothing else is sent until you write RESUME.</p></details>
+      <details><summary>Can I stop it at any time?</summary><p>Yes. Email us and we pause your store. Nothing else is sent until you tell us to start again.</p></details>
     </div>
   </div>
 </section>
