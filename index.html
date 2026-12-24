@@ -448,7 +448,7 @@ footer a{color:var(--teal-dark)}
 <footer>
   <div class="wrap">
     <span>© 2026 Meridian Helm</span>
-    <span><a href="mailto:meridianhelmsupport@gmail.com">meridianhelmsupport@gmail.com</a> or <a href="https://wa.me/351920641553?text=Hi%21%20I%20have%20a%20question%20about%20Meridian%20Helm." target="_blank" rel="noopener">WhatsApp</a></span>
+    <span><a href="mailto:meridianhelmsupport@gmail.com">meridianhelmsupport@gmail.com</a> or <a href="https://wa.me/351920641553?text=Hi%21%20I%20have%20a%20question%20about%20Meridian%20Helm." target="_blank" rel="noopener">WhatsApp +351 920 641 553</a></span>
   </div>
 </footer>
 
@@ -466,6 +466,18 @@ footer a{color:var(--teal-dark)}
     paint();
   })});
   paint();
+})();
+// Inside Instagram, Facebook or TikTok, wa.me only offers to install WhatsApp. Open the app itself.
+(function(){
+  var ua=navigator.userAgent;
+  if(!/Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|BytedanceWebview/i.test(ua))return;
+  [].forEach.call(document.querySelectorAll('a[href^="https://wa.me/"]'),function(a){
+    var u=new URL(a.href),to='send?phone='+u.pathname.slice(1)+'&text='+encodeURIComponent(u.searchParams.get('text')||'');
+    a.href=/Android/i.test(ua)
+      ?'intent://'+to+'#Intent;scheme=whatsapp;S.browser_fallback_url='+encodeURIComponent('https://wa.me'+u.pathname)+';end'
+      :'whatsapp://'+to;
+    a.removeAttribute('target');
+  });
 })();
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
