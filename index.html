@@ -197,6 +197,11 @@ summary::after{content:"";width:12px;height:12px;flex:none;border-right:2px soli
 details[open] summary::after{transform:rotate(225deg) translateY(-2px)}
 details p{margin:0 0 22px;color:var(--muted);max-width:680px}
 
+/* whatsapp */
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
+.wa:hover{background:#0F877C}
+@media (max-width:620px){footer .wrap{padding-bottom:88px!important}.wa{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
 /* final cta */
 .cta{border-radius:28px;padding:64px 48px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;background:radial-gradient(60% 120% at 100% 0%, rgba(47,179,165,.35), transparent 60%),var(--navy);color:#fff;border:1px solid rgba(255,255,255,.08)}
 .cta h2{font-size:clamp(30px,3.6vw,44px);font-weight:900;line-height:1.05}
@@ -410,8 +415,8 @@ footer a{color:var(--teal-dark)}
         <h3>Pro</h3>
         <p class="sub">The lowest price per email.</p>
         <div class="price"><b>€0.12</b><span>per email sent</span></div>
-        <div class="lines"><div><span>Cases handled by our team</span><b>€0.50 each</b></div><div><span>One-time setup, per store</span><b>€55</b></div></div>
-        <a class="btn btn-dark" href="https://buy.stripe.com/28EaEXgPD5473of5Z3dby04">Buy Pro</a>
+        <div class="lines"><div><span>Cases handled by our team</span><b>€0.50 each</b></div><div><span>One-time setup, per store</span><b>€149</b></div></div>
+        <a class="btn btn-dark" href="https://buy.stripe.com/4gM14neHv2VZgb14UZdby06">Buy Pro</a>
       </div>
     </div>
     <p class="fine">Setup includes connecting your inbox and store, adapting the playbook to your policies and a test week with drafts only. Setup is paid by card at checkout; emails and cases are billed at the end of each month.</p>
@@ -443,9 +448,11 @@ footer a{color:var(--teal-dark)}
 <footer>
   <div class="wrap">
     <span>© 2026 Meridian Helm</span>
-    <a href="mailto:meridianhelmsupport@gmail.com">meridianhelmsupport@gmail.com</a>
+    <span><a href="mailto:meridianhelmsupport@gmail.com">meridianhelmsupport@gmail.com</a> or <a href="https://wa.me/351920641553?text=Hi%21%20I%20have%20a%20question%20about%20Meridian%20Helm." target="_blank" rel="noopener">WhatsApp</a></span>
   </div>
 </footer>
+
+<a class="wa" href="https://wa.me/351920641553?text=Hi%21%20I%20have%20a%20question%20about%20Meridian%20Helm." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 20.500l1.600-5.200A8.500 8.500 0 1 1 21 11.500z"/><path d="M8.500 11.500h.01M12.500 11.500h.01M16.500 11.500h.01"/></svg><span>Chat on WhatsApp</span></a>
 
 <script>
 (function(){
