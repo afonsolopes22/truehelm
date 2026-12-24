@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/3t51gurzNvHS32LDN16G/+62v2f95hA1eg43unEGhA='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YVCDR9A2r4k88MnId4HuOWpLljMw6te1EvwaacDv7e8='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -96,6 +96,7 @@
   .ask h2, .ask h3 { font-size: 26px; font-weight: 800; } .ask .why { margin-top: 8px; max-width: 62ch; }
   .ask .do { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: flex-end; }
   .sure { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 10px; max-width: 620px; } .sure textarea { width: 100%; min-height: 74px; resize: vertical; }
+  .due .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; } .due ul { grid-column: 1 / -1; border-top: 1px solid var(--line); } .due li { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--line); } .due li:last-child { border: 0; padding-bottom: 0; }
   .past { width: 100%; border-collapse: collapse; } .past th { text-align: left; font-size: 14px; font-weight: 500; color: var(--muted); } .past th, .past td { padding: 13px 20px; border-bottom: 1px solid var(--line); vertical-align: top; } .past tr:last-child td { border-bottom: 0; }
 
   .login { max-width: 420px; margin: 9vh auto 0; } .login h1 { font-size: 32px; font-weight: 800; margin: 26px 0 8px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; }
@@ -122,6 +123,7 @@
     <button data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Overview</button>
     <button data-view="emails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Emails</button>
     <button data-view="refunds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10h-4"/><path d="M8 5L4 9l4 4"/></svg>Refunds<span class="count" id="n-refunds" hidden></span></button>
+    <button data-view="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 10h18M7 15h4"/></svg>Payments<span class="count" id="n-payments" hidden></span></button>
   </nav>
   <button class="link" id="out">Log out</button>
 </div></header>
@@ -218,7 +220,7 @@ document.getElementById("out").onclick = logout;
 sb.auth.onAuthStateChange((event) => { if (event === "SIGNED_IN" && !me) setTimeout(start); });
 
 // ------------------------------------------------------------------ pages
-const PAGES = { overview: viewOverview, emails: viewEmails, refunds: viewRefunds };
+const PAGES = { overview: viewOverview, emails: viewEmails, refunds: viewRefunds, payments: viewPayments };
 document.querySelectorAll("nav button").forEach((b) => b.onclick = () => { openEmail = null; go(b.dataset.view); });
 function go(name) { view = name; scrollTo(0, 0); render(); }
 let turn = 0;
@@ -237,7 +239,7 @@ function fail(e) {
   app.replaceChildren(el(`<div class="panel empty"><b>This page didn't load</b><p>Check your connection and try again. If it keeps happening, write to ${HELP}.</p><p style="margin-top:16px"><button class="btn">Try again</button></p></div>`));
   app.querySelector("button").onclick = () => me ? render() : start();
 }
-function setCount(count) { const c = document.getElementById("n-refunds"); c.hidden = !count; c.textContent = count; c.setAttribute("aria-label", `${count} waiting for you`); }
+function setCount(count, page = "refunds") { const c = document.getElementById(`n-${page}`); c.hidden = !count; c.textContent = count; c.setAttribute("aria-label", `${count} waiting for you`); }
 function storePicker() {
   if (me.stores.length < 2) return null;
   const s = el(`<select aria-label="Store"><option value="">All stores</option>${me.stores.map((x) => `<option value="${esc(x.slug)}"${x.slug === store ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>`);
@@ -251,7 +253,7 @@ function head(title, tools = [], big = false) {
 }
 
 async function viewOverview() {
-  const [home, refunds] = await Promise.all([call("client_home", { p_store: store, p_days: days }), call("client_refunds")]);
+  const [home, refunds, bills] = await Promise.all([call("client_home", { p_store: store, p_days: days }), call("client_refunds"), loadBills().catch(() => [])]);
   const waiting = refunds.filter((r) => r.status === "pending"), here = waiting.filter((r) => !store || r.store === store);
   setCount(waiting.length);
   const range = el(`<select aria-label="Period">${[7, 30, 90].map((d) => `<option value="${d}"${d === days ? " selected" : ""}>Last ${d} days</option>`).join("")}</select>`);
@@ -264,6 +266,8 @@ async function viewOverview() {
     if (here.length > 3) { const all = el(`<p style="margin-top:10px"><button class="link">See all ${here.length} refunds</button></p>`); all.querySelector("button").onclick = () => go("refunds"); box.append(all); }
     out.push(box);
   }
+  const late = bills.filter((b) => b.status === "open" && isLate(b));
+  if (late.length) out.push(el(`<section aria-label="Overdue bills" style="margin-top:14px"></section>`)), out.at(-1).append(...late.map(billCard));
   const mins = home.reply_minutes, hours = Math.floor(mins / 60);
   const facts = [["Conversations our team took over", home.team], ["With our team right now", home.open]];
   if (mins != null) facts.push(["Typical wait for a reply", hours ? `${hours} h ${Math.round(mins % 60)} min` : `${Math.round(mins)} min`]);
@@ -371,6 +375,38 @@ async function viewRefunds() {
   else out.push(el(`<div class="panel empty"><b>Nothing to decide</b><p>When a customer needs a refund, we ask you here first and send you an email.</p></div>`));
   if (past.length) out.push(el(`<section class="block"><h2>Already decided</h2><div class="panel"><table class="past"><thead><tr><th>Refund</th><th>Reason</th><th>Your answer</th><th>When</th></tr></thead><tbody>${past.map((r) =>
     `<tr><td><b>${esc(r.amount)}</b><br><span class="muted small">${esc([r.order || r.customer, storeName(r.store)].filter(Boolean).join(", "))}</span></td><td>${esc(r.reason)}</td><td><span class="chip ${r.status === "approved" ? "ok" : "no"}">${r.status === "approved" ? "Approved" : "Declined"}</span>${r.answer ? `<br><span class="muted small">${esc(r.answer)}</span>` : ""}</td><td class="muted small">${esc(when(r.decided_at))}</td></tr>`).join("")}</tbody></table></div></section>`));
+  return out;
+}
+
+// ------------------------------------------------------------------ payments
+const euro = (cents) => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(cents / 100);
+const isLate = (b) => Boolean(b.due) && Date.now() >= new Date(b.due);
+// Periods and due dates end at midnight in Lisbon, so the last day is one second before.
+const day = (iso, last, opt) => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", day: "numeric", month: "long", ...opt }).format(new Date(new Date(iso) - (last ? 1000 : 0)));
+function period(b) {
+  const from = day(b.from), to = day(b.to, true);
+  return from === to ? to : from.split(" ")[1] === to.split(" ")[1] ? `${from.split(" ")[0]} to ${to}` : `${from} to ${to}`;
+}
+const usage = (x) => `${n(x.emails, "email", "emails")} answered${x.cases ? `, ${n(x.cases, "case", "cases")} handled by our team` : ""}`;
+async function loadBills() {
+  const bills = await call("client_bills");
+  setCount(bills.filter((b) => b.status === "open").length, "payments");
+  return bills;
+}
+function billCard(b) {
+  const late = isLate(b), all = { emails: b.lines.reduce((t, x) => t + x.emails, 0), cases: b.lines.reduce((t, x) => t + x.cases, 0) };
+  return el(`<article class="panel ask due"><div><h2>${euro(b.cents)} for ${esc(period(b))}</h2><p class="muted">${esc(usage(all))}</p>
+      <p class="why">${late ? `<span class="chip no">Overdue</span> It was due on ${esc(day(b.due, true))}. Please pay it today.` : b.due ? `Please pay by ${esc(day(b.due, true, { weekday: "long" }))}.` : "The payment link will be here in a few minutes."}</p></div>
+    <div class="do">${b.url ? `<a class="btn go" href="${esc(b.url)}" target="_blank" rel="noopener">Pay by card</a>` : ""}</div>
+    ${b.lines.length > 1 ? `<ul>${b.lines.map((x) => `<li><span>${esc(x.name)}<br><span class="muted small">${esc(usage(x))}</span></span><b>${euro(x.total_cents)}</b></li>`).join("")}</ul>` : ""}</article>`);
+}
+async function viewPayments() {
+  const bills = await loadBills(), open = bills.filter((b) => b.status === "open"), past = bills.filter((b) => b.status === "paid");
+  const out = [head("Payments")];
+  if (open.length) { const s = el(`<section aria-label="Bills to pay"></section>`); s.append(...open.reverse().map(billCard)); out.push(s); } // the oldest first
+  else out.push(el(`<div class="panel empty"><b>Nothing to pay</b><p>Your next bill shows up here. It covers the emails we answered and the cases our team handled.</p></div>`));
+  if (past.length) out.push(el(`<section class="block"><h2>Paid</h2><div class="panel"><table class="past"><thead><tr><th>Bill</th><th>What it covers</th><th>Paid on</th></tr></thead><tbody>${past.map((b) =>
+    `<tr><td><b>${euro(b.cents)}</b><br><span class="muted small">${esc(period(b))}</span></td><td>${b.lines.map((x) => `${b.lines.length > 1 ? `${esc(x.name)}: ` : ""}${esc(usage(x))}`).join("<br>")}</td><td class="muted small">${esc(day(b.paid_at))}</td></tr>`).join("")}</tbody></table></div></section>`));
   return out;
 }
 
