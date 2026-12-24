@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bMRsr0u/VHKuTVBFpe793vSsnwXkGRAMjAb1L63rc5o='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/3t51gurzNvHS32LDN16G/+62v2f95hA1eg43unEGhA='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -344,12 +344,13 @@ function askCard(r) {
   card.querySelectorAll("[data-ok]").forEach((b) => b.onclick = () => {
     const ok = Boolean(b.dataset.ok);
     card.querySelector(".sure")?.remove();
-    const sure = el(`<form class="sure"><label for="note-${r.id}"><b>${ok ? `Approve the refund of ${esc(r.amount)}?` : "Decline this refund?"}</b> ${ok ? "Our team tells the customer and makes the refund in Shopify." : "Our team tells the customer. A reason helps us explain it."}</label>
-      <textarea id="note-${r.id}" maxlength="500" placeholder="Note for our team (optional)"></textarea>
+    const sure = el(`<form class="sure"><label for="note-${r.id}"><b>${ok ? `Approve the refund of ${esc(r.amount)}?` : "Decline this refund?"}</b> ${ok ? "Our team tells the customer and makes the refund in Shopify." : "Tell us why, so our team can explain it to the customer."}</label>
+      <textarea id="note-${r.id}" maxlength="500" ${ok ? `placeholder="Note for our team (optional)"` : `required placeholder="For example: the parcel shows as delivered, ask for photos first"`}></textarea>
       <div class="tools"><button class="btn go" type="submit">${ok ? "Yes, approve" : "Yes, decline"}</button><button class="btn" type="button">Go back</button></div><p class="err small" role="alert"></p></form>`);
     sure.querySelector('[type="button"]').onclick = () => sure.remove();
     sure.onsubmit = async (ev) => {
       ev.preventDefault();
+      if (!ok && !sure.querySelector("textarea").value.trim()) { sure.querySelector(".err").textContent = "Write the reason first."; return; }
       sure.querySelectorAll("button").forEach((x) => { x.disabled = true; });
       try {
         const status = await call("client_decide_refund", { p_id: r.id, p_ok: ok, p_note: sure.querySelector("textarea").value });
