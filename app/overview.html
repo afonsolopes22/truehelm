@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-MxPSnsNxWl8dS3oGZRkfZluihLdT2Sx8eBH3DhTiKw4='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-G/vMncOFBtar5ohb5Wk2uQF04JtnyCH2QLB5VKs+erM='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -74,20 +74,29 @@
   .empty b { color: var(--ink); font-size: 24px; font-weight: 640; font-stretch: 114%; letter-spacing: -.02em; } .empty p { max-width: 60ch; text-wrap: balance; } .empty .btn { margin-top: 14px; }
 
   .todo li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 13px var(--pad); background: var(--amber-tint); color: var(--amber-ink); border-bottom: 1px solid var(--line); } .todo b { font-weight: 600; } .todo a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
-  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
-  .kpis > div { background: var(--bg); padding: 20px var(--pad) 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-  .kpis dt { color: var(--muted); font-size: 15px; line-height: 1.35; } .kpis dd { font-weight: 640; font-size: 31px; line-height: 1.1; font-stretch: 110%; letter-spacing: -.025em; white-space: nowrap; } .kpis dd.none { font-weight: 500; font-size: 16px; line-height: 1.5; font-stretch: 100%; letter-spacing: 0; color: var(--muted); }
+  .deck { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 30px clamp(32px, 5vw, 120px); padding: clamp(28px, 2.3vw, 54px) var(--pad) clamp(22px, 1.7vw, 38px); background: #0F1D36; border-bottom: 1px solid var(--line);
+    --ink: #EEF2F7; --muted: #B7C2D3; --line: #2E4466; --field: #5B7094; --teal: #5FD0C2; --bar: #5FD0C2; color: var(--ink); }
+  .word { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; } .word h2 { font-size: clamp(25px, 13px + 1.25vw, 46px); font-stretch: 112%; line-height: 1.13; letter-spacing: -.028em; max-width: 19em; text-wrap: balance; }
+  .word::before { --w: clamp(1150px, 80vw, 1900px); content: ""; position: absolute; z-index: -1; left: 86%; bottom: 34px; width: var(--w); aspect-ratio: 2; margin: 0 0 calc(var(--w) * -.205) calc(var(--w) * -.128); background: url(../chart.webp) 0 0 / 100% auto; -webkit-mask: radial-gradient(circle at 12.8% 59%, #000 7%, transparent 17%); mask: radial-gradient(circle at 12.8% 59%, #000 7%, transparent 17%); }
+  .word dl { display: flex; flex-wrap: wrap; gap: 14px clamp(26px, 2.6vw, 56px); } .word dt { color: var(--muted); font-size: 15px; } .word dd { font-weight: 600; font-size: clamp(19px, 15px + .3vw, 24px); line-height: 1.3; letter-spacing: -.01em; }
   .split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
-  .split.grow { flex: 1; border-bottom: 0; } .split.grow .plot { max-height: none; }
+  .split:last-child { flex: 1; border-bottom: 0; } .stack { display: flex; flex-direction: column; gap: 1px; min-width: 0; } .stack > :last-child { flex: 1; }
   .pane { background: var(--bg); padding: 22px var(--pad) 26px; min-width: 0; } .pane > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; margin-bottom: 14px; }
-  .chart-pane { flex: 1; display: flex; flex-direction: column; }
+  .chart-pane { display: flex; flex-direction: column; min-width: 0; } .chart-pane header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; margin-bottom: 12px; } .chart-pane h2 { font-size: 16px; }
+  .pane > header.over { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(20px, 2.2vw, 48px); } .over > :last-child { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding-left: 16px; }
+  .latest li + li, .queue li + li { border-top: 1px solid var(--line); } .latest a, .queue a { color: inherit; text-decoration: none; } .latest a:hover b, .queue a:hover b { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+  .latest a { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(20px, 2.2vw, 48px); padding: 17px 0 18px; } .latest li:first-child a { padding-top: 4px; }
+  .latest b, .latest .sub, .queue b, .queue .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .latest .sub, .queue .sub { font-weight: 400; color: var(--muted); font-size: 15px; } .latest .at { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+  .latest q { quotes: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; } .latest .ours { box-shadow: inset 2px 0 var(--bar); padding-left: 16px; } .latest .ours.yet { box-shadow: inset 2px 0 var(--amber-ink); color: var(--muted); }
+  .queue a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 18px; padding: 12px 0; } .queue li:first-child a { padding-top: 0; } .queue .for { grid-area: 1 / 2 / 3; align-self: center; } .pane > .link { display: inline-block; margin-top: 8px; } .pane > header .link { padding: 0; }
   table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 14px; font-weight: 500; color: var(--muted); } th, td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; } th:last-child, td:last-child { padding-right: 0; } tbody tr:last-child td { border-bottom: 0; }
   .shops td { vertical-align: middle; } .shops a { color: var(--ink); font-weight: 600; text-decoration: none; } .shops a:hover { color: var(--teal); text-decoration: underline; } .shops .num { text-align: right; } .shops td:last-child, .shops th:last-child { text-align: right; width: 1%; white-space: nowrap; padding-left: 14px; }
-  .topics li { display: grid; grid-template-columns: minmax(0, 11.5em) minmax(40px, 1fr) 2.4em; align-items: center; gap: 14px; padding: 9px 0; } .topics i { height: 10px; background: var(--bar); } .topics b { font-weight: 600; text-align: right; }
-  .plot { flex: 1; position: relative; min-height: 210px; max-height: 560px; margin-left: 34px; border-bottom: 1px solid var(--field); }
+  .topics li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; padding: 8px 0 9px; } .topics li:first-child { padding-top: 0; } .topics i { grid-column: 1 / -1; height: 8px; background: var(--bar); } .topics b { font-weight: 600; }
+  .plot { flex: 1; position: relative; min-height: 220px; margin-left: 34px; border-bottom: 1px solid var(--field); }
   .plot > span { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); } .plot > span b { position: absolute; right: calc(100% + 10px); top: -10px; font-size: 13.5px; font-weight: 400; color: var(--muted); }
-  .bars { position: absolute; inset: 0; display: flex; gap: 2px; } .bars button { flex: 1; min-width: 0; border: 0; background: none; padding: 0; display: flex; align-items: flex-end; justify-content: center; cursor: default; }
-  .bars i { display: block; width: 100%; max-width: 34px; background: var(--bar); border-radius: 2px 2px 0 0; } .bars button:hover i, .bars button:focus-visible i { background: var(--ink); }
+  .bars { position: absolute; inset: 0; display: flex; gap: 2px; } .bars button { flex: 1; min-width: 0; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: default; }
+  .few .plot { margin: 26px 0 0; } .few .bars { gap: clamp(5px, .7vw, 16px); } .few .bars b { position: relative; flex: none; margin-top: -26px; font-weight: 600; font-size: 15px; line-height: 26px; } .few .days { margin-left: 0; gap: clamp(5px, .7vw, 16px); } .few .days span, .few .days span:first-child, .few .days span:last-child { justify-content: center; } .weeks .days span:nth-last-child(even) { visibility: hidden; }
+  .bars i { display: block; flex: none; width: 100%; max-width: 34px; background: var(--bar); border-radius: 2px 2px 0 0; } .few .bars i { max-width: 72px; } .bars button:hover i, .bars button:focus-visible i { background: var(--ink); }
   .days { display: flex; gap: 2px; margin: 8px 0 0 34px; height: 22px; } .days span { flex: 1; min-width: 0; display: flex; justify-content: center; white-space: nowrap; overflow: visible; font-size: 13.5px; color: var(--muted); } .days span:first-child { justify-content: flex-start; } .days span:last-child { justify-content: flex-end; }
 
   .inbox { flex: 1; display: grid; grid-template: minmax(0, 1fr) / clamp(300px, 24vw, 460px) minmax(0, 1fr); min-height: 0; }
@@ -112,8 +121,8 @@
   body.out main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } body.out main::after { content: ""; background: #0F1D36 url(../chart.webp) 76% 45% / auto 135%; }
   .login { width: min(100% - 40px, 420px); margin: auto; padding-block: 40px; } .login h1 { font-size: 44px; margin: 34px 0 10px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; } #otp { font-size: 22px; letter-spacing: .18em; }
 
-  @media (min-width: 1500px) { body.in { grid-template-columns: 264px minmax(0, 1fr); } .inbox { grid-template-columns: clamp(340px, 21vw, 480px) minmax(0, 1fr) clamp(260px, 17vw, 380px); } .facts { display: block; } .talk .about { display: none; } .talk h2 { margin-bottom: 18px; } .kpis dd { font-size: 36px; } }
-  @media (max-width: 1180px) { .split { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } .kpis > div { grid-column: span 2; padding-block: 16px 18px; } .kpis > :nth-child(n+4) { grid-column: span 3; } }
+  @media (min-width: 1500px) { body.in { grid-template-columns: 264px minmax(0, 1fr); } .inbox { grid-template-columns: clamp(340px, 21vw, 480px) minmax(0, 1fr) clamp(260px, 17vw, 380px); } .facts { display: block; } .talk .about { display: none; } .talk h2 { margin-bottom: 18px; } }
+  @media (max-width: 1180px) { .split { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 860px) {
     body.in { display: block; } main { min-height: 0; }
     .side { height: auto; overflow: visible; flex-direction: row; align-items: center; gap: 12px; padding: 9px var(--pad); border-right: 0; border-bottom: 1px solid var(--line); }
@@ -122,7 +131,8 @@
     .side nav a { flex: 1; flex-direction: column; gap: 2px; font-size: 13px; padding: 6px 4px; position: relative; } .side nav a[aria-current] { background: none; color: var(--teal); } .side nav svg { width: 22px; height: 22px; } .count { position: absolute; top: 0; left: calc(50% + 6px); margin: 0; padding: 0 6px; }
     .me { margin: 0; } #open-account { display: inline-flex; padding-inline: 14px; } .account { display: none; position: absolute; top: calc(100% + 1px); right: 0; width: min(100%, 340px); background: var(--side); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 0 12px; padding: 18px var(--pad); } .account.open { display: grid; } .account .seg > * { min-height: 40px; }
     .bar { position: static; min-height: 0; border: 0; padding-block: 18px 12px; } .bar .seg > * { min-height: 38px; } main { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-    .kpis { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); } .kpis > div, .kpis > :nth-child(n+4) { grid-column: auto; padding-block: 15px 16px; } .kpis > div:first-child { grid-column: 1 / -1; } .kpis dd { font-size: 26px; } .pane { padding-block: 20px 22px; } .plot { min-height: 170px; }
+    .deck { grid-template-columns: minmax(0, 1fr); padding-block: 24px 20px; } .word::before { left: 76%; bottom: 44px; } .few .days span:nth-last-child(even) { visibility: hidden; } .word { gap: 22px; } .pane { padding-block: 20px 22px; } .plot { min-height: 170px; }
+    .latest a { grid-template-columns: minmax(0, 1fr); gap: 10px; } .latest .at { margin-top: 5px; } .pane > header.over { display: flex; } .over .small { display: none; } .over > :last-child { padding: 0; }
     body.out main { display: flex; min-height: 100vh; min-height: 100dvh; padding: 0; } body.out main::after { flex: 1; min-height: 240px; margin-top: 20px; background-position: 74% 45%; background-size: auto max(130%, 420px); } .login { margin-block: 0; padding-block: 32px 12px; } .login h1 { font-size: 36px; }
     .inbox { display: block; height: auto; } .list { border: 0; display: block; } .rows { overflow: visible; } .talk { display: none; overflow: visible; padding-top: 14px; background: none; } .inbox.reading .list { display: none; } .inbox.reading .talk { display: block; } .back { display: inline-block; } .reading-one .bar { display: none; } .said { max-width: 94%; }
     .ask { padding-block: 20px; } .ask > :first-child { flex-basis: 100%; } .ask .do { flex: 1 1 100%; justify-content: stretch; } .ask .do .btn { flex: 1; }
@@ -319,52 +329,84 @@ const countRefunds = (all) => setCount("refunds", all.filter((r) => r.status ===
 const bar = (extra = "", tools = "") => el(`<header class="bar"><div><h1>${PAGES[view][0]}</h1>${extra}</div>${tools}</header>`);
 
 // ------------------------------------------------------------------ overview
+const talks = new Map(); // the latest words of each conversation, kept while the page is open
+const brief = (text) => { // what was said, without the greeting and the signature
+  const parts = (text || "").split(/\n\s*\n/).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
+  if (parts.length > 1 && parts[0].length < 45 && !parts[0].includes("?")) parts.shift();
+  if (parts.length > 1 && parts.at(-1).length < 70 && !/[?\d]/.test(parts.at(-1))) parts.pop();
+  return parts.join(" ").slice(0, 420);
+};
 async function viewOverview() {
-  const [home, refunds, bills] = await Promise.all([call("client_home", { p_store: store, p_days: days }), call("client_refunds"), loadBills().catch(() => [])]);
+  const [home, refunds, bills, mail] = await Promise.all([call("client_home", { p_store: store, p_days: days }), call("client_refunds"), loadBills().catch(() => []), call("client_emails", { p_store: store, p_find: null, p_before: null }).catch(() => [])]);
   countRefunds(refunds);
-  const shown = me.stores.filter((s) => !store || s.slug === store), one = shown.length === 1 ? shown[0] : null, state = one && stateOf(one);
+  const many = me.stores.length > 1, shown = me.stores.filter((s) => !store || s.slug === store), one = shown.length === 1 ? shown[0] : null, state = one && stateOf(one);
   const out = [bar(one ? `<span class="chip ${state[1]}">${state[0]}</span><span class="muted small">${state[2]}</span>` : "",
     `<nav class="seg" aria-label="Period">${[7, 30, 90].map((d) => `<a data-go href="${esc(link({ days: d }))}"${d === days ? ` aria-current="true"` : ""}>${d} days</a>`).join("")}</nav>`)];
 
-  const ask = refunds.filter((r) => r.status === "pending" && (!store || r.store === store)), late = bills.filter((b) => b.status === "open" && isLate(b));
-  const todo = ask.slice(0, 3).map((r) => [`Refund ${r.amount}?`, [r.reason, r.order && `order ${r.order}`, me.stores.length > 1 && storeName(r.store)].filter(Boolean).join(", "), link({ view: "refunds" }), "Decide"]);
+  const ask = refunds.filter((r) => r.status === "pending" && (!store || r.store === store)), late = bills.filter((b) => b.status === "open" && isLate(b)), yours = ask.length + late.length;
+  const todo = ask.slice(0, 3).map((r) => [`Refund ${r.amount}?`, [r.reason, r.order && `order ${r.order}`, many && storeName(r.store)].filter(Boolean).join(", "), link({ view: "refunds" }), "Decide"]);
   if (ask.length > 3) todo.push([`${ask.length - 3} more ${ask.length === 4 ? "refund" : "refunds"}`, "", link({ view: "refunds" }), "See all"]);
   late.forEach((b) => todo.push(["A bill is overdue", `It was due on ${day(b.due, true)}`, link({ view: "payments" }), "See the bill"]));
   if (todo.length) out.push(el(`<ul class="todo" aria-label="Waiting for you">${todo.map(([a, b, href, text]) => `<li><span><b>${esc(a)}</b> ${esc(b)}</span><a data-go href="${esc(href)}">${text}</a></li>`).join("")}</ul>`));
 
-  const facts = [["Emails answered", home.sent], ["Cases our team handled", home.team], ["With our team now", home.open], ["Reply time, routine", wait(home.routine_minutes)], ["Reply time, our team", wait(home.team_minutes)]];
-  out.push(el(`<dl class="kpis">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd${b == null ? ` class="none"` : ""}>${b == null ? "Not enough yet" : esc(b)}</dd></div>`).join("")}</dl>`));
+  // The page opens by saying how things are, in one sentence, with the days next to it.
+  const words = [home.sent ? `We answered ${n(home.sent, "email", "emails")} in the last ${days} days.` : `No emails answered in the last ${days} days.`,
+    home.open ? `Our team is working on ${home.sent ? `${home.open} more` : n(home.open, "case", "cases")}.` : "", yours ? `${n(yours, "thing is", "things are")} waiting for you.` : "Nothing is waiting for you."].filter(Boolean).join(" ");
+  const facts = [["Reply time, routine emails", wait(home.routine_minutes)], ["Reply time, our team", wait(home.team_minutes)], ["Cases our team handled", home.team]].filter(([, v]) => v != null);
+  const deck = el(`<section class="deck"><div class="word"><h2>${words}</h2><dl>${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div><div class="chart-pane"><header><h2></h2></header></div></section>`);
+  chart(deck.lastElementChild, home.days); out.push(deck);
 
-  const kinds = Object.entries(home.kinds || {}).filter(([k]) => KIND[k]).sort((a, b) => b[1] - a[1]).slice(0, 6), most = kinds[0]?.[1];
-  const topics = `<section class="pane"><header><h2>What customers write about</h2><span class="muted small">Conversations</span></header>${kinds.length ? `<ul class="topics">${kinds.map(([k, x]) => `<li><span>${KIND[k]}</span><i style="width:${Math.max(x / most * 100, 1.5)}%"></i><b>${x}</b></li>`).join("")}</ul>` : `<p class="muted">Topics show up here with the first emails.</p>`}</section>`;
-  const graph = el(`<section class="pane chart-pane"><header><h2>Emails answered per ${days > 30 ? "week" : "day"}</h2></header></section>`);
-  chart(graph, home.days);
-  if (one) { const split = el(`<div class="split grow">${topics}</div>`); split.prepend(graph); out.push(split); return out; }
+  const shop = (m) => many && !store ? `<span class="sub">${esc(storeName(m.store))}</span>` : "", to = (m) => esc(link({ view: "emails", open: keyOf(m) }));
+  const ours = mail.filter((m) => m.status === "team"), top = ours.slice(0, one ? 4 : 8), rest = home.open - top.length;
+  const rows = phone.matches ? 4 : one ? 6 : Math.min(Math.max(Math.round(top.length * .6), 4), 6); // as tall as the list beside it
+  const latest = el(`<section class="pane"><header class="over"><h2>Latest emails</h2><span class="muted small">What they wrote</span><div><span class="muted small">Our reply</span><a class="link" data-go href="${esc(link({ view: "emails" }))}">See all</a></div></header>${mail.length ? `<ol class="latest">${mail.slice(0, rows).map((m) => { const [label, tone] = STATUS[m.status] || ["", ""];
+    return `<li><a data-go href="${to(m)}"><div><b>${esc(m.customer)}</b><span class="sub">${esc(m.subject || "No subject")}</span>${shop(m)}<span class="at"><span class="chip ${tone}">${label}</span><span class="muted small">${esc(when(m.at))}</span></span></div><div><q dir="auto"></q></div><div class="ours"><q dir="auto"></q></div></a></li>`; }).join("")}</ol>` : `<p class="muted">Customer emails show up here as soon as we handle them.</p>`}</section>`);
+  latest.querySelectorAll("li").forEach(async (li, i) => {
+    const m = mail[i], key = `${keyOf(m)} ${m.at} ${m.status}`, [asked, reply] = li.querySelectorAll("q"), yet = { team: "Our team is writing the reply.", checking: "A reply is ready and waiting for a final check.", elsewhere: "We answered in another conversation.", closed: "Closed by our team without a new reply." }[m.status];
+    if (yet) { reply.textContent = yet; reply.parentElement.classList.add("yet"); }
+    try {
+      if (!talks.has(key)) talks.set(key, await call("client_conversation", { p_store: m.store, p_thread: m.thread }));
+      const said = talks.get(key), last = (who) => said.filter((x) => x.who === who).at(-1);
+      asked.textContent = brief(last("customer")?.text) || "The text of this email is only in your Gmail.";
+      if (!yet) reply.textContent = brief(last("store")?.text) || "Our team replied from your Gmail.";
+    } catch (e) { console.error(e); asked.textContent = "Open the conversation to read it."; }
+  });
+
+  const queue = el(`<section class="pane"><header><h2>With our team now</h2></header>${home.open && top.length ? `<ol class="queue">${top.map((m) => `<li><a data-go href="${to(m)}"><b>${esc(m.customer)}</b><span class="sub">${esc([KIND[m.kind] || m.subject, many && !store && storeName(m.store)].filter(Boolean).join(", "))}</span><span class="for muted small">${wait((Date.now() - new Date(m.at)) / 60000)}</span></a></li>`).join("")}</ol>${rest > 0 ? `<a class="link" data-go href="${esc(link({ view: "emails" }))}">${rest} more in Emails</a>` : ""}` : `<p class="muted">${home.open ? `${n(home.open, "case is", "cases are")} open. Our team answers ${home.open === 1 ? "it" : "them"} by hand.` : "No case is open. Refunds, chargebacks and hard questions show up here while our team works on them."}</p>`}</section>`);
+
+  const kinds = Object.entries(home.kinds || {}).filter(([k]) => KIND[k]).sort((a, b) => b[1] - a[1]).slice(0, one ? 8 : 6), most = kinds[0]?.[1];
+  const topics = el(`<section class="pane"><header><h2>What customers write about</h2><span class="muted small">Conversations</span></header>${kinds.length ? `<ul class="topics">${kinds.map(([k, x]) => `<li><span>${KIND[k]}</span><b>${x}</b><i style="width:${Math.max(x / most * 100, 1.5)}%"></i></li>`).join("")}</ul>` : `<p class="muted">Topics show up here with the first emails.</p>`}</section>`);
+  const split = (...x) => { const s = el(`<div class="split"></div>`); s.append(...x); return s; };
+  if (one) { const stack = el(`<div class="stack"></div>`); stack.append(queue, topics); return [...out, split(latest, stack)]; }
   const by = Object.fromEntries((home.by_store || []).map((s) => [s.slug, s]));
-  out.push(el(`<div class="split"><section class="pane"><header><h2>Your stores</h2></header><table class="shops"><thead><tr><th>Store</th><th class="num">Answered</th><th class="num">With our team</th><th class="num">Reply time</th><th>Status</th></tr></thead><tbody>${shown.map((s) => {
+  return [...out, split(el(`<section class="pane"><header><h2>Your stores</h2></header><table class="shops"><thead><tr><th>Store</th><th class="num">Answered</th><th class="num">With our team</th><th class="num">Reply time</th><th>Status</th></tr></thead><tbody>${shown.map((s) => {
     const x = by[s.slug] || {}, [label, tone] = stateOf(s);
-    return `<tr><td><a data-go href="${esc(link({ store: s.slug }))}">${esc(s.name)}</a></td><td class="num" data-l="Answered">${x.sent ?? 0}</td><td class="num" data-l="With our team">${x.open ?? 0}</td><td class="num" data-l="Reply time">${wait(x.routine_minutes) ?? `<span class="muted">Not enough yet</span>`}</td><td><span class="chip ${tone}">${label}</span></td></tr>`; }).join("")}</tbody></table></section>${topics}</div>`), graph);
-  return out;
+    return `<tr><td><a data-go href="${esc(link({ store: s.slug }))}">${esc(s.name)}</a></td><td class="num" data-l="Answered">${x.sent ?? 0}</td><td class="num" data-l="With our team">${x.open ?? 0}</td><td class="num" data-l="Reply time">${wait(x.routine_minutes) ?? `<span class="muted">Not enough yet</span>`}</td><td><span class="chip ${tone}">${label}</span></td></tr>`; }).join("")}</tbody></table></section>`), topics), split(latest, queue)];
 }
 function chart(pane, byDay) {
   const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const label = (d) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(d);
-  const step = days > 30 ? 7 : 1, bins = [], today = new Date(); today.setHours(12, 0, 0, 0);
-  for (let i = Math.ceil(days / step) - 1; i >= 0; i--) {
+  const bins = [], today = new Date(); today.setHours(12, 0, 0, 0);
+  // A store that started halfway through the period shows its own days, not a row of empty ones.
+  const first = Object.keys(byDay).filter((d) => byDay[d]).sort()[0], age = first ? Math.round((today - new Date(`${first}T12:00`)) / 864e5) + 1 : days;
+  const span = age < days - 3 ? Math.max(age, 7) : days, step = span > 31 ? 7 : 1;
+  pane.querySelector("h2").textContent = `Emails answered per ${step > 1 ? "week" : "day"}`;
+  for (let i = Math.ceil(span / step) - 1; i >= 0; i--) {
     const last = new Date(today); last.setDate(today.getDate() - i * step);
     const first = new Date(last); first.setDate(last.getDate() - step + 1);
     let sum = 0; for (let j = 0; j < step; j++) { const d = new Date(first); d.setDate(first.getDate() + j); sum += byDay[key(d)] || 0; }
     bins.push({ sum, name: step === 1 ? label(first) : `${label(first)} to ${label(last)}`, short: label(first) });
   }
+  const few = bins.length <= 16; pane.classList.toggle("few", few); pane.classList.toggle("weeks", step > 1);
   const max = Math.max(...bins.map((b) => b.sum), 1), best = bins.reduce((a, b) => b.sum > a.sum ? b : a);
   let half = 1; for (let k = 1; half * 2 < max; k *= 10) half = [k, 1.5 * k, 2 * k, 2.5 * k, 3 * k, 4 * k, 5 * k, 6 * k, 8 * k, 10 * k].filter(Number.isInteger).find((x) => x * 2 >= max) || half;
-  const top = half * 2, every = Math.ceil(bins.length / 4), rest = best.sum ? `Busiest: ${best.name}, ${n(best.sum, "email", "emails")}` : "Answers will show up here.";
+  const top = few ? max : half * 2, every = Math.ceil(bins.length / 4), rest = best.sum ? `Busiest: ${best.name}, ${n(best.sum, "email", "emails")}` : "Answers will show up here.";
   const read = el(`<p class="muted small" role="status">${esc(rest)}</p>`);
-  const plot = el(`<div class="plot">${[top, half].map((v) => `<span style="top:${100 - v / top * 100}%" aria-hidden="true"><b>${v}</b></span>`).join("")}<div class="bars" role="group" aria-label="Emails answered over time">${bins.map((b) => `<button type="button" aria-label="${esc(b.name)}: ${n(b.sum, "email", "emails")}"><i style="height:${b.sum ? Math.max(b.sum / top * 100, 1.5) : 0}%"></i></button>`).join("")}</div></div>`);
+  const plot = el(`<div class="plot">${(few ? [] : [top, half]).map((v) => `<span style="top:${100 - v / top * 100}%" aria-hidden="true"><b>${v}</b></span>`).join("")}<div class="bars" role="group" aria-label="Emails answered over time">${bins.map((b) => `<button type="button" aria-label="${esc(b.name)}: ${n(b.sum, "email", "emails")}">${few && b.sum ? `<b aria-hidden="true">${b.sum}</b>` : ""}<i style="height:${b.sum ? Math.max(b.sum / top * 100, 1.5) : 0}%"></i></button>`).join("")}</div></div>`);
   plot.querySelectorAll("button").forEach((x, i) => { x.onpointerenter = x.onfocus = x.onclick = () => { read.textContent = `${bins[i].name}: ${n(bins[i].sum, "email", "emails")}`; }; });
   plot.onpointerleave = () => { read.textContent = rest; };
   pane.firstElementChild.append(read);
-  pane.append(plot, el(`<div class="days" aria-hidden="true">${bins.map((b, i) => `<span>${i === bins.length - 1 ? "Today" : i % every === 0 && bins.length - 1 - i >= every * .75 ? esc(b.short) : ""}</span>`).join("")}</div>`));
+  pane.append(plot, el(`<div class="days" aria-hidden="true">${bins.map((b, i) => `<span>${i === bins.length - 1 && (step === 1 || !few) ? "Today" : few ? esc(i && step === 1 && b.short.split(" ")[1] === bins[i - 1].short.split(" ")[1] ? b.short.split(" ")[0] : b.short) : i % every === 0 && bins.length - 1 - i >= every * .75 ? esc(b.short) : ""}</span>`).join("")}</div>`));
 }
 
 // ------------------------------------------------------------------ emails
