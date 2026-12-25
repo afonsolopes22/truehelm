@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YVCDR9A2r4k88MnId4HuOWpLljMw6te1EvwaacDv7e8='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2UbHecCc9oqn/zce0DnZ6Kzfuo+cQNKWX8YBN3J1pKo='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -159,7 +159,7 @@ async function call(fn, args) {
 const storeName = (slug) => me.stores.find((s) => s.slug === slug)?.name || "Your store";
 const KIND = { estado: "Order status", nao_encontrada: "Order not found", nao_recebida: "Parcel not received", cancelamento: "Cancellation", produto: "Product question", devolucao: "Return",
   reclamacao: "Complaint", troca: "Exchange", danificado: "Damaged item", logistica: "Delivery problem", chargeback: "Chargeback", legal: "Legal notice" };
-const STATUS = { answered: ["Answered", "ok"], team: ["With our team", "wait"], checking: ["Reply being checked", "wait"], closed: ["Closed", ""] };
+const STATUS = { answered: ["Answered", "ok"], elsewhere: ["Answered", "ok"], team: ["With our team", "wait"], checking: ["Reply being checked", "wait"], closed: ["Closed", ""] };
 
 // ------------------------------------------------------------------ log in
 async function start() {
@@ -316,7 +316,8 @@ async function viewEmails() {
       const items = await call("client_conversation", { p_store: m.store, p_thread: m.thread });
       if (openEmail !== m) return;
       talk.querySelector("ol").innerHTML = items.map((i) => `<li class="said${i.who === "store" ? " ours" : ""}"><header><b>${i.who === "store" ? esc(storeName(m.store)) : "Customer"}</b><span>${esc(when(i.at))}</span></header><p>${i.text ? esc(i.text) : `<span class="muted">${i.who === "store" ? "Our team replied from your Gmail. The full text is there." : "This text is only in your Gmail."}</span>`}</p></li>`).join("")
-        + (m.status === "team" ? `<li class="muted small">Our team is handling this one. The reply will show up here once it is sent.</li>` : m.status === "checking" ? `<li class="muted small">A reply is ready and waiting for a final check.</li>` : "");
+        + (m.status === "team" ? `<li class="muted small">Our team is handling this one. The reply will show up here once it is sent.</li>` : m.status === "checking" ? `<li class="muted small">A reply is ready and waiting for a final check.</li>`
+          : m.status === "elsewhere" ? `<li class="muted small">We answered this customer in another conversation. Search for ${esc(m.customer)} to read it.</li>` : m.status === "closed" ? `<li class="muted small">Closed by our team without a new reply.</li>` : "");
     } catch { talk.querySelector("ol").innerHTML = `<li class="err">This conversation didn't load. Close it and try again.</li>`; }
   };
   const load = async (before = null) => {
