@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-I6u5aMoanzVfTWJTGqBtgFbJVL+kEoiCXkWv0M5BDN4='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Meridian Helm – Your account</title>
+<script>try { const t = localStorage.getItem("mh-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch { /* private window */ }</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%2313233F' stroke-width='2.4' stroke-linecap='round' fill='none'%3E%3Ccircle cx='16' cy='16' r='8.5'/%3E%3Cpath d='M16 1.5v6M16 24.5v6M1.5 16h6M24.5 16h6M5.7 5.7l4.3 4.3M22 22l4.3 4.3M26.3 5.7L22 10M10 22l-4.3 4.3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF; --side: #F1F4F1; --raised: #F7F9F7; --sunk: #E7EDEA; --ink: #13233F; --muted: #4A566B; --line: #DBE2DE; --field: #C3CDC8;
+    --teal: #0E7A70; --teal-press: #0B635B; --on-teal: #FFFFFF; --tint: #DDEDEA; --tint-ink: #0B5F57; --bar: #0E7A70;
+    --amber-tint: #FBEBD3; --amber-ink: #7A4207; --red: #9A2B1C; --red-tint: #FBE3DF;
+    --pad: clamp(18px, 2vw, 40px); color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #111C31; --side: #0B1526; --raised: #16243F; --sunk: #1D2D4C; --ink: #EEF2F7; --muted: #AEBACC; --line: #263653; --field: #3C4F72;
+    --teal: #5FD0C2; --teal-press: #86E0D5; --on-teal: #0C1A31; --tint: #1D4152; --tint-ink: #9AE8DE; --bar: #3FB6A8;
+    --amber-tint: #46391F; --amber-ink: #F6C98A; --red: #FF9C8C; --red-tint: #4A2A2E; color-scheme: dark;
+  } }
+  :root[data-theme="dark"] {
+    --bg: #111C31; --side: #0B1526; --raised: #16243F; --sunk: #1D2D4C; --ink: #EEF2F7; --muted: #AEBACC; --line: #263653; --field: #3C4F72;
+    --teal: #5FD0C2; --teal-press: #86E0D5; --on-teal: #0C1A31; --tint: #1D4152; --tint-ink: #9AE8DE; --bar: #3FB6A8;
+    --amber-tint: #46391F; --amber-ink: #F6C98A; --red: #FF9C8C; --red-tint: #4A2A2E; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; } ol, ul { list-style: none; }
+  h1, h2, h3 { font-family: Archivo, Inter, sans-serif; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--teal); }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .muted { color: var(--muted); } .small { font-size: 14px; } .err { color: var(--red); }
+
+  body.in { display: grid; grid-template-columns: 236px minmax(0, 1fr); }
+  body:not(.in) .side { display: none; }
+  .side { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 20px 12px 18px; background: var(--side); border-right: 1px solid var(--line); z-index: 5; }
+  .logo { display: flex; align-items: center; gap: 9px; font: 800 18px Archivo, sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+  .side .logo { padding: 0 8px; }
+  .pick select { width: 100%; font-weight: 500; } .pick select:disabled { opacity: 1; color: var(--muted); } .pick b { display: block; padding: 4px 12px; font-weight: 600; }
+  .side nav { display: grid; gap: 2px; }
+  .side nav a { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 8px; color: var(--muted); font-weight: 500; text-decoration: none; }
+  .side nav a:hover { color: var(--ink); } .side nav a[aria-current] { background: var(--sunk); color: var(--ink); font-weight: 600; }
+  .side nav svg { width: 20px; height: 20px; flex: none; }
+  .count { margin-left: auto; background: var(--amber-tint); color: var(--amber-ink); font-size: 13px; font-weight: 600; border-radius: 99px; min-width: 22px; padding: 1px 7px; text-align: center; }
+  .me { margin-top: auto; } #open-account { display: none; }
+  .account { display: grid; gap: 14px; border-top: 1px solid var(--line); padding: 16px 8px 0; }
+  .account p { overflow-wrap: anywhere; } .account .theme { display: grid; gap: 6px; }
+  .seg { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; }
+  .seg > * { flex: 1; border: 0; background: none; border-radius: 6px; padding: 6px 10px; min-height: 32px; font-size: 14px; font-weight: 500; color: var(--muted); text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .seg > :hover { color: var(--ink); } .seg > [aria-pressed="true"], .seg > [aria-current] { background: var(--sunk); color: var(--ink); font-weight: 600; }
+  .link { border: 0; background: none; padding: 6px 0; color: var(--teal); font-weight: 600; cursor: pointer; text-decoration: none; text-align: left; } .link:hover { text-decoration: underline; }
+
+  main { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+  .bar { position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; min-height: 66px; padding: 11px var(--pad); }
+  .bar .seg > * { padding-inline: 14px; }
+  .bar div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  select, input[type="search"], input[type="email"], input[type="text"], textarea { background: var(--bg); border: 1px solid var(--field); border-radius: 9px; padding: 9px 12px; min-height: 42px; max-width: 100%; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--field); background: var(--bg); color: var(--ink); border-radius: 9px; padding: 9px 18px; min-height: 42px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .btn:hover { border-color: var(--teal); } .btn.go { background: var(--teal); border-color: var(--teal); color: var(--on-teal); } .btn.go:hover { background: var(--teal-press); } .btn:disabled { opacity: .55; cursor: default; }
+  .chip { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1.5; border-radius: 99px; padding: 2px 10px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+  .chip.ok { background: var(--tint); color: var(--tint-ink); } .chip.wait { background: var(--amber-tint); color: var(--amber-ink); } .chip.no { background: var(--red-tint); color: var(--red); }
+  .empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 260px; padding: 40px var(--pad); text-align: center; color: var(--muted); }
+  .empty b { color: var(--ink); font: 700 19px Archivo, sans-serif; } .empty p { max-width: 60ch; text-wrap: balance; } .empty .btn { margin-top: 14px; }
+
+  .todo li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 13px var(--pad); background: var(--amber-tint); color: var(--amber-ink); border-bottom: 1px solid var(--line); } .todo b { font-weight: 600; } .todo a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+  .kpis > div { background: var(--bg); padding: 20px var(--pad) 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+  .kpis dt { color: var(--muted); font-size: 15px; line-height: 1.35; } .kpis dd { font: 700 30px/1.1 Archivo, sans-serif; letter-spacing: -.02em; white-space: nowrap; } .kpis dd.none { font: 500 16px/1.5 Inter, sans-serif; letter-spacing: 0; color: var(--muted); }
+  .split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+  .split.grow { flex: 1; border-bottom: 0; }
+  .pane { background: var(--bg); padding: 22px var(--pad) 26px; min-width: 0; } .pane > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; margin-bottom: 14px; }
+  .chart-pane { flex: 1; display: flex; flex-direction: column; }
+  table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 14px; font-weight: 500; color: var(--muted); } th, td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; } th:last-child, td:last-child { padding-right: 0; } tbody tr:last-child td { border-bottom: 0; }
+  .shops td { vertical-align: middle; } .shops a { color: var(--ink); font-weight: 600; text-decoration: none; } .shops a:hover { color: var(--teal); text-decoration: underline; } .shops .num { text-align: right; } .shops td:last-child, .shops th:last-child { text-align: right; width: 1%; white-space: nowrap; padding-left: 14px; }
+  .topics li { display: grid; grid-template-columns: minmax(0, 11.5em) minmax(40px, 1fr) 2.4em; align-items: center; gap: 14px; padding: 9px 0; } .topics i { height: 10px; background: var(--bar); border-radius: 0 3px 3px 0; } .topics b { font-weight: 600; text-align: right; }
+  .plot { flex: 1; position: relative; min-height: 210px; max-height: 560px; margin-left: 34px; border-bottom: 1px solid var(--field); }
+  .plot > span { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); } .plot > span b { position: absolute; right: calc(100% + 10px); top: -10px; font-size: 13.5px; font-weight: 400; color: var(--muted); }
+  .bars { position: absolute; inset: 0; display: flex; gap: 2px; } .bars button { flex: 1; min-width: 0; border: 0; background: none; padding: 0; display: flex; align-items: flex-end; justify-content: center; cursor: default; }
+  .bars i { display: block; width: 100%; max-width: 34px; background: var(--bar); border-radius: 4px 4px 0 0; } .bars button:hover i, .bars button:focus-visible i { background: var(--ink); }
+  .days { display: flex; gap: 2px; margin: 8px 0 0 34px; height: 22px; } .days span { flex: 1; min-width: 0; display: flex; justify-content: center; white-space: nowrap; overflow: visible; font-size: 13.5px; color: var(--muted); } .days span:first-child { justify-content: flex-start; } .days span:last-child { justify-content: flex-end; }
+
+  .inbox { flex: 1; display: grid; grid-template-columns: clamp(300px, 24vw, 460px) minmax(0, 1fr); height: calc(100vh - 67px); height: calc(100dvh - 67px); }
+  .list { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; } .find { padding: 14px 16px; border-bottom: 1px solid var(--line); } .find input { width: 100%; }
+  .rows { overflow-y: auto; flex: 1; }
+  .row { display: grid; gap: 2px; padding: 13px 18px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; box-shadow: inset 3px 0 transparent; } .row:hover { background: var(--raised); } .row[aria-current] { background: var(--sunk); box-shadow: inset 3px 0 var(--teal); } .row:focus-visible { outline-offset: -2px; }
+  .row b, .row .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .row .sub { font-weight: 400; color: var(--muted); font-size: 14.5px; }
+  .row .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; } .more { padding: 14px 18px; text-align: center; }
+  .talk { overflow-y: auto; padding: 22px var(--pad) 40px; background: var(--raised); } .talk h2 { font-size: 20px; overflow-wrap: anywhere; } .talk .about { margin: 5px 0 20px; }
+  .talk ol { display: grid; gap: 14px; } .said { justify-self: start; width: fit-content; max-width: min(75ch, 86%); background: var(--bg); border: 1px solid var(--line); border-radius: 4px 12px 12px 12px; padding: 12px 17px 14px; } .said.ours { justify-self: end; background: var(--tint); border-color: transparent; border-radius: 12px 4px 12px 12px; }
+  .said header { display: flex; justify-content: space-between; gap: 24px; font-size: 13.5px; margin-bottom: 5px; } .said header b { font-weight: 600; } .said header span { color: var(--muted); white-space: nowrap; } .said.ours header span { color: var(--tint-ink); } .said p { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .facts { display: none; border-left: 1px solid var(--line); padding: 24px 24px; overflow-y: auto; } .facts dl { display: grid; gap: 16px; } .facts dt { color: var(--muted); font-size: 14px; } .facts dd { overflow-wrap: anywhere; } .back { display: none; margin-bottom: 10px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+  .ask { background: var(--bg); padding: 24px var(--pad) 26px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 16px 28px; } .ask > :first-child { flex: 1 1 360px; min-width: 0; overflow-wrap: anywhere; } .ask > p:first-child { flex-basis: 100%; } .ask h2 { font-size: 24px; } .ask .why { margin-top: 8px; max-width: 65ch; } .ask .do { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: flex-end; }
+  .ask > .sure { flex: 1 1 100%; border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 10px; } .sure textarea { width: 100%; min-height: 76px; resize: vertical; } .sure div { display: flex; gap: 10px; }
+  .ask ul { flex: 1 1 100%; border-top: 1px solid var(--line); } .ask li { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--line); } .ask li:last-child { border: 0; padding-bottom: 0; }
+
+  .login { width: min(100% - 36px, 420px); margin: 9vh auto 0; } .login h1 { font-size: 32px; font-weight: 800; margin: 26px 0 8px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; } #otp { font-size: 22px; letter-spacing: .18em; }
+
+  @media (min-width: 1500px) { body.in { grid-template-columns: 264px minmax(0, 1fr); } .inbox { grid-template-columns: clamp(340px, 21vw, 480px) minmax(0, 1fr) clamp(260px, 17vw, 380px); } .facts { display: block; } .talk .about { display: none; } .talk h2 { margin-bottom: 18px; } .kpis dd { font-size: 36px; } }
+  @media (max-width: 1180px) { .split { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } .kpis > div { grid-column: span 2; padding-block: 16px 18px; } .kpis > :nth-child(n+4) { grid-column: span 3; } }
+  @media (max-width: 860px) {
+    body.in { display: block; } main { min-height: 0; }
+    .side { height: auto; overflow: visible; flex-direction: row; align-items: center; gap: 12px; padding: 9px var(--pad); border-right: 0; border-bottom: 1px solid var(--line); }
+    .side .logo { padding: 0; font-size: 0; gap: 0; } .pick { flex: 1; min-width: 0; } .pick b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0; }
+    .side nav { position: fixed; inset: auto 0 0; display: flex; gap: 0; background: var(--side); border-top: 1px solid var(--line); padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); z-index: 6; }
+    .side nav a { flex: 1; flex-direction: column; gap: 2px; font-size: 13px; padding: 6px 4px; position: relative; } .side nav a[aria-current] { background: none; color: var(--teal); } .side nav svg { width: 22px; height: 22px; } .count { position: absolute; top: 0; left: calc(50% + 6px); margin: 0; padding: 0 6px; }
+    .me { margin: 0; } #open-account { display: inline-flex; padding-inline: 14px; } .account { display: none; position: absolute; top: calc(100% + 1px); right: 0; width: min(100%, 340px); background: var(--side); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 0 12px; padding: 18px var(--pad); } .account.open { display: grid; } .account .seg > * { min-height: 40px; }
+    .bar { position: static; min-height: 0; border: 0; padding-block: 18px 12px; } .bar .seg > * { min-height: 38px; } main { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .kpis { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); } .kpis > div, .kpis > :nth-child(n+4) { grid-column: auto; padding-block: 15px 16px; } .kpis > div:first-child { grid-column: 1 / -1; } .kpis dd { font-size: 26px; } .pane { padding-block: 20px 22px; } .plot { min-height: 170px; }
+    .inbox { display: block; height: auto; } .list { border: 0; display: block; } .rows { overflow: visible; } .talk { display: none; overflow: visible; padding-top: 14px; background: none; } .inbox.reading .list { display: none; } .inbox.reading .talk { display: block; } .back { display: inline-block; } .reading-one .bar { display: none; } .said { max-width: 94%; }
+    .ask { padding-block: 20px; } .ask > :first-child { flex-basis: 100%; } .ask .do { flex: 1 1 100%; justify-content: stretch; } .ask .do .btn { flex: 1; }
+    .past thead { display: none; } .past, .past tbody, .past tr, .past td { display: block; } .past tr { padding: 13px 0; border-bottom: 1px solid var(--line); } .past tr:last-child { border: 0; } .past td { border: 0; padding: 1px 0; }
+    .shops thead { display: none; } .shops tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 13px 0; border-bottom: 1px solid var(--line); } .shops tbody tr:last-child { border: 0; } .shops td, .shops td:last-child { border: 0; padding: 0; width: auto; } .shops td:last-child { grid-area: 1 / 2; } .shops .num { text-align: left; grid-column: 1 / -1; font-size: 14.5px; color: var(--muted); } .shops .num::before { content: attr(data-l) ": "; }
+  }
+</style>
+</head>
+<body>
+<div class="side">
+  <div class="logo"><svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cx="16" cy="16" r="8.5"/><path d="M16 1.5v6M16 24.5v6M1.5 16h6M24.5 16h6M5.7 5.7l4.3 4.3M22 22l4.3 4.3M26.3 5.7L22 10M10 22l-4.300 4.300"/></g><ellipse cx="16" cy="16" rx="3.2" ry="8.5" fill="none" stroke="#2A9A8E" stroke-width="2.4"/></svg>Meridian Helm</div>
+  <div class="pick" id="pick"></div>
+  <nav aria-label="Pages">
+    <a data-go data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Overview</a>
+    <a data-go data-view="emails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Emails</a>
+    <a data-go data-view="refunds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10h-4"/><path d="M8 5L4 9l4 4"/></svg>Refunds<span class="count" id="n-refunds" hidden></span></a>
+    <a data-go data-view="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 10h18M7 15h4"/></svg>Payments<span class="count" id="n-payments" hidden></span></a>
+  </nav>
+  <div class="me">
+    <button class="btn" id="open-account" aria-expanded="false" aria-controls="account">Account</button>
+    <div class="account" id="account">
+      <div id="who"></div>
+      <div class="theme"><span class="small muted" id="theme-label">Theme</span><div class="seg" role="group" aria-labelledby="theme-label"><button data-theme-set="system">System</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button></div></div>
+      <button class="link" id="out">Log out</button>
+    </div>
+  </div>
+</div>
+<main id="app"><p class="muted" style="padding: 24px">Loading…</p></main>
+
+<script src="config.js"></script>
+<script type="module">
+import { createClient } from "./supabase-2.121.0.js";
+
+if (window.top !== window.self) { document.documentElement.replaceChildren(); throw new Error("This page does not open inside another page."); }
+
+const CFG = window.TRUEHELM || {};
+const sb = createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+const app = document.getElementById("app"), nav = document.querySelectorAll("nav a"), pick = document.getElementById("pick"), account = document.getElementById("account"), accountButton = document.getElementById("open-account");
+const HELP = "meridianhelmsupport@gmail.com", BASE = location.pathname.replace(/[^/]*$/, ""), LOGO = document.querySelector(".logo").innerHTML;
+const phone = matchMedia("(max-width: 860px)");
+let me = null, view = "overview", store = null, days = 30, open = null, inbox = null;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const when = (iso) => {
+  const d = new Date(iso), today = new Date(), opts = { hour: "2-digit", minute: "2-digit" };
+  if (d.toDateString() !== today.toDateString()) Object.assign(opts, { day: "numeric", month: "short" }, d.getFullYear() !== today.getFullYear() ? { year: "numeric" } : {});
+  return new Intl.DateTimeFormat("en-GB", opts).format(d);
+};
+const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+const wait = (mins) => mins == null ? null : mins < 60 ? `${Math.round(mins)} min` : mins < 2880 ? `${Math.floor(mins / 60)} h${mins < 600 && Math.round(mins % 60) ? ` ${Math.round(mins % 60)} min` : ""}` : `${Math.round(mins / 1440)} days`;
+const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+async function call(fn, args) {
+  const { data, error } = await sb.rpc(fn, args);
+  if (error) throw new Error(error.message);
+  return data;
+}
+const storeName = (slug) => me.stores.find((s) => s.slug === slug)?.name || "Your store";
+const KIND = { estado: "Order status", nao_encontrada: "Order not found", nao_recebida: "Parcel not received", cancelamento: "Cancellations", produto: "Product questions", devolucao: "Returns",
+  reclamacao: "Complaints", troca: "Exchanges", danificado: "Damaged items", logistica: "Delivery problems", chargeback: "Chargebacks", legal: "Legal notices" };
+const STATUS = { answered: ["Answered", "ok"], elsewhere: ["Answered", "ok"], team: ["With our team", "wait"], checking: ["Reply being checked", "wait"], closed: ["Closed", ""] };
+const PLAN = { fundador: "Founding", normal: "Standard", pro: "Pro" };
+const stateOf = (s) => s.paused ? ["Paused", "no", "Nothing is being sent"] : s.live ? ["Live", "ok", "Routine questions are answered for you"] : ["Test period", "wait", "Every reply is saved as a draft and checked first"];
+
+// ------------------------------------------------------------------ theme and account
+function setTheme(to) {
+  if (to === "system") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = to;
+  document.querySelectorAll("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.themeSet === to));
+}
+setTheme(document.documentElement.dataset.theme || "system");
+document.querySelectorAll("[data-theme-set]").forEach((b) => b.onclick = () => { setTheme(b.dataset.themeSet); try { localStorage.setItem("mh-theme", b.dataset.themeSet); } catch { /* private window: it lasts until the page closes */ } });
+function showAccount(on) { account.classList.toggle("open", on); accountButton.setAttribute("aria-expanded", on); }
+accountButton.onclick = () => showAccount(!account.classList.contains("open"));
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && account.classList.contains("open")) { showAccount(false); accountButton.focus(); } });
+document.addEventListener("click", (ev) => { if (!ev.target.closest(".me")) showAccount(false); });
+
+// ------------------------------------------------------------------ log in
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (!session) return showLogin();
+  try { me = await call("client_me"); } catch (e) { return fail(e); }
+  if (!me) {
+    document.body.classList.remove("in");
+    app.innerHTML = `<section class="login"><h1>No account for this email</h1><p class="muted">You are logged in as ${esc(session.user.email)}, but no store is linked to it. Use the email you gave us, or write to <a href="mailto:${HELP}">${HELP}</a>.</p>
+      <form><button class="btn go" type="submit">Use another email</button></form></section>`;
+    app.querySelector("form").onsubmit = (ev) => { ev.preventDefault(); logout(); };
+    return;
+  }
+  document.body.classList.add("in");
+  const plans = (me.plans || []).map((p) => PLAN[p]).filter(Boolean);
+  document.getElementById("who").innerHTML = `<p><b>${esc(me.name || me.email)}</b></p>${me.name && me.email ? `<p class="small muted">${esc(me.email)}</p>` : ""}<p class="small muted">${esc([plans.length && `${plans.join(" and ")} plan`, n(me.stores.length, "store", "stores")].filter(Boolean).join(", "))}</p>`;
+  if (location.pathname !== BASE + "refunds") call("client_refunds").then(countRefunds).catch(() => {});
+  if (location.pathname !== BASE + "payments") loadBills().catch(() => {});
+  route();
+}
+function showLogin() {
+  document.body.classList.remove("in"); document.title = "Log in – Meridian Helm";
+  app.replaceChildren(el(`<section class="login">
+    <div class="logo">${LOGO}</div>
+    <h1>Log in</h1><p class="muted" id="intro">We email you a code. There is no password to remember.</p>
+    <form id="ask"><label for="email">Your email</label><input id="email" type="email" required autocomplete="email" placeholder="name@yourstore.com">
+      <button class="btn go" type="submit">Email me a code</button><p class="small" id="ask-say" role="status"></p></form>
+    <form id="code" hidden><label for="otp">Code from the email</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+      <button class="btn go" type="submit">Log in</button><p class="small err" id="code-say" role="status"></p>
+      <button class="link" type="button" id="again">Use another email</button></form></section>`));
+  const ask = app.querySelector("#ask"), code = app.querySelector("#code"), say = app.querySelector("#ask-say"), codeSay = app.querySelector("#code-say");
+  let email = "";
+  ask.onsubmit = async (ev) => {
+    ev.preventDefault();
+    email = app.querySelector("#email").value.trim();
+    const button = ask.querySelector("button"); button.disabled = true; say.textContent = "";
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + BASE } });
+    button.disabled = false;
+    const wait = error?.message.match(/after (\d+) seconds/)?.[1];
+    // An email we don't know gets the same answer as one we do, so nobody can test who our clients are.
+    if (error && !/database error|not invited/i.test(error.message)) {
+      say.className = "small err";
+      say.textContent = wait ? `We just sent you a code. Check your inbox, or wait ${wait} seconds to ask again.` : /rate limit/i.test(error.message) ? "Too many codes were sent in the last hour. Try again later." : `We couldn't send the email. Try again, or write to ${HELP}.`;
+      return;
+    }
+    ask.hidden = true; code.hidden = false;
+    app.querySelector("#intro").textContent = `If ${email} has an account, a code is on its way. It can take a minute. Check spam too.`;
+    app.querySelector("#otp").focus();
+  };
+  code.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const token = app.querySelector("#otp").value.replace(/\D/g, "");
+    if (token.length < 6) { codeSay.textContent = "The code has at least 6 numbers."; return; }
+    codeSay.textContent = "";
+    const { error } = await sb.auth.verifyOtp({ email, token, type: "email" });
+    if (error) codeSay.textContent = "That code is wrong or has expired. Check the numbers, or ask for a new one.";
+  };
+  app.querySelector("#again").onclick = showLogin;
+}
+async function logout() { await sb.auth.signOut(); me = null; inbox = null; showAccount(false); history.replaceState(null, "", BASE); showLogin(); }
+document.getElementById("out").onclick = logout;
+sb.auth.onAuthStateChange((event) => { if (event === "SIGNED_IN" && !me) setTimeout(start); });
+
+// ------------------------------------------------------------------ pages and their links
+const PAGES = { overview: ["Overview", viewOverview], emails: ["Emails", viewEmails], refunds: ["Refunds", viewRefunds], payments: ["Payments", viewPayments] };
+function link(to = {}) {
+  const at = { view, store, days, open: null, ...to }, q = new URLSearchParams();
+  if (at.store) q.set("store", at.store);
+  if (at.view === "overview" && at.days !== 30) q.set("days", at.days);
+  if (at.view === "emails" && at.open) q.set("c", at.open);
+  return BASE + at.view + (String(q) && `?${q}`);
+}
+/** The address decides what is on screen, so refresh, back and saved links all work. */
+function route() {
+  const page = location.pathname.slice(BASE.length).replace(/\.html$/, ""), q = new URLSearchParams(location.search);
+  view = Object.hasOwn(PAGES, page) ? page : "overview";
+  store = me.stores.length > 1 && me.stores.some((s) => s.slug === q.get("store")) ? q.get("store") : null;
+  if (view === "overview") days = [7, 90].includes(Number(q.get("days"))) ? Number(q.get("days")) : 30;
+  open = view === "emails" ? q.get("c") : null;
+  history.replaceState(null, "", link({ open }));
+  document.title = `${PAGES[view][0]} – Meridian Helm`;
+  nav.forEach((a) => { a.href = link({ view: a.dataset.view }); if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  drawPick();
+  if (view === "emails" && inbox?.store === store && inbox.box.isConnected) return inbox.show(open);
+  return render();
+}
+function go(href) { if (href !== location.pathname + location.search) history.pushState(null, "", href); const same = view === "emails" && inbox?.box.isConnected; route(); if (!same || view !== "emails") scrollTo(0, 0); }
+addEventListener("popstate", () => { if (me) route(); });
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest("a[data-go]");
+  if (!a || !me || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+  ev.preventDefault(); go(a.pathname + a.search);
+});
+function drawPick() {
+  if (me.stores.length < 2) { pick.replaceChildren(el(`<b>${esc(me.stores[0]?.name || "No store yet")}</b>`)); return; }
+  const all = view === "payments"; // one bill covers every store
+  const s = el(`<select aria-label="Store"${all ? " disabled" : ""}><option value="">All stores (${me.stores.length})</option>${me.stores.map((x) => `<option value="${esc(x.slug)}"${!all && x.slug === store ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>`);
+  s.onchange = () => go(link({ store: s.value || null }));
+  pick.replaceChildren(s);
+}
+let turn = 0;
+async function render() {
+  const mine = ++turn;
+  inbox = null; document.body.classList.remove("reading-one");
+  app.setAttribute("aria-busy", "true");
+  try {
+    const page = await PAGES[view][1]();
+    if (mine === turn) { app.replaceChildren(...page); inbox?.show(open); }
+  } catch (e) { if (mine === turn) fail(e); }
+  if (mine === turn) app.removeAttribute("aria-busy");
+}
+function fail(e) {
+  console.error(e);
+  app.replaceChildren(el(`<div class="empty"><b>This page didn't load</b><p>Check your connection and try again. If it keeps happening, write to ${HELP}.</p><button class="btn">Try again</button></div>`));
+  app.querySelector("button").onclick = () => me ? render() : start();
+}
+function setCount(page, count) { const c = document.getElementById(`n-${page}`); c.hidden = !count; c.textContent = count; c.setAttribute("aria-label", `${count} waiting for you`); }
+const countRefunds = (all) => setCount("refunds", all.filter((r) => r.status === "pending").length);
+const bar = (extra = "", tools = "") => el(`<header class="bar"><div><h1>${PAGES[view][0]}</h1>${extra}</div>${tools}</header>`);
+
+// ------------------------------------------------------------------ overview
+async function viewOverview() {
+  const [home, refunds, bills] = await Promise.all([call("client_home", { p_store: store, p_days: days }), call("client_refunds"), loadBills().catch(() => [])]);
+  countRefunds(refunds);
+  const shown = me.stores.filter((s) => !store || s.slug === store), one = shown.length === 1 ? shown[0] : null, state = one && stateOf(one);
+  const out = [bar(one ? `<span class="chip ${state[1]}">${state[0]}</span><span class="muted small">${state[2]}</span>` : "",
+    `<nav class="seg" aria-label="Period">${[7, 30, 90].map((d) => `<a data-go href="${esc(link({ days: d }))}"${d === days ? ` aria-current="true"` : ""}>${d} days</a>`).join("")}</nav>`)];
+
+  const ask = refunds.filter((r) => r.status === "pending" && (!store || r.store === store)), late = bills.filter((b) => b.status === "open" && isLate(b));
+  const todo = ask.slice(0, 3).map((r) => [`Refund ${r.amount}?`, [r.reason, r.order && `order ${r.order}`, me.stores.length > 1 && storeName(r.store)].filter(Boolean).join(", "), link({ view: "refunds" }), "Decide"]);
+  if (ask.length > 3) todo.push([`${ask.length - 3} more ${ask.length === 4 ? "refund" : "refunds"}`, "", link({ view: "refunds" }), "See all"]);
+  late.forEach((b) => todo.push(["A bill is overdue", `It was due on ${day(b.due, true)}`, link({ view: "payments" }), "See the bill"]));
+  if (todo.length) out.push(el(`<ul class="todo" aria-label="Waiting for you">${todo.map(([a, b, href, text]) => `<li><span><b>${esc(a)}</b> ${esc(b)}</span><a data-go href="${esc(href)}">${text}</a></li>`).join("")}</ul>`));
+
+  const facts = [["Emails answered", home.sent], ["Cases our team handled", home.team], ["With our team now", home.open], ["Reply time, routine", wait(home.routine_minutes)], ["Reply time, our team", wait(home.team_minutes)]];
+  out.push(el(`<dl class="kpis">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd${b == null ? ` class="none"` : ""}>${b == null ? "Not enough yet" : esc(b)}</dd></div>`).join("")}</dl>`));
+
+  const kinds = Object.entries(home.kinds || {}).filter(([k]) => KIND[k]).sort((a, b) => b[1] - a[1]).slice(0, 6), most = kinds[0]?.[1];
+  const topics = `<section class="pane"><header><h2>What customers write about</h2><span class="muted small">Conversations</span></header>${kinds.length ? `<ul class="topics">${kinds.map(([k, x]) => `<li><span>${KIND[k]}</span><i style="width:${Math.max(x / most * 100, 1.5)}%"></i><b>${x}</b></li>`).join("")}</ul>` : `<p class="muted">Topics show up here with the first emails.</p>`}</section>`;
+  const graph = el(`<section class="pane chart-pane"><header><h2>Emails answered per ${days > 30 ? "week" : "day"}</h2></header></section>`);
+  chart(graph, home.days);
+  if (one) { const split = el(`<div class="split grow">${topics}</div>`); split.prepend(graph); out.push(split); return out; }
+  const by = Object.fromEntries((home.by_store || []).map((s) => [s.slug, s]));
+  out.push(el(`<div class="split"><section class="pane"><header><h2>Your stores</h2></header><table class="shops"><thead><tr><th>Store</th><th class="num">Answered</th><th class="num">With our team</th><th class="num">Reply time</th><th>Status</th></tr></thead><tbody>${shown.map((s) => {
+    const x = by[s.slug] || {}, [label, tone] = stateOf(s);
+    return `<tr><td><a data-go href="${esc(link({ store: s.slug }))}">${esc(s.name)}</a></td><td class="num" data-l="Answered">${x.sent ?? 0}</td><td class="num" data-l="With our team">${x.open ?? 0}</td><td class="num" data-l="Reply time">${wait(x.routine_minutes) ?? `<span class="muted">Not enough yet</span>`}</td><td><span class="chip ${tone}">${label}</span></td></tr>`; }).join("")}</tbody></table></section>${topics}</div>`), graph);
+  return out;
+}
+function chart(pane, byDay) {
+  const key = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const label = (d) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(d);
+  const step = days > 30 ? 7 : 1, bins = [], today = new Date(); today.setHours(12, 0, 0, 0);
+  for (let i = Math.ceil(days / step) - 1; i >= 0; i--) {
+    const last = new Date(today); last.setDate(today.getDate() - i * step);
+    const first = new Date(last); first.setDate(last.getDate() - step + 1);
+    let sum = 0; for (let j = 0; j < step; j++) { const d = new Date(first); d.setDate(first.getDate() + j); sum += byDay[key(d)] || 0; }
+    bins.push({ sum, name: step === 1 ? label(first) : `${label(first)} to ${label(last)}`, short: label(first) });
+  }
+  const max = Math.max(...bins.map((b) => b.sum), 1), best = bins.reduce((a, b) => b.sum > a.sum ? b : a);
+  let half = 1; for (let k = 1; half * 2 < max; k *= 10) half = [k, 2 * k, 3 * k, 4 * k, 5 * k, 6 * k, 8 * k, 10 * k].find((x) => x * 2 >= max) || half;
+  const top = half * 2, every = Math.ceil(bins.length / 4), rest = best.sum ? `Busiest: ${best.name}, ${n(best.sum, "email", "emails")}` : "Answers will show up here.";
+  const read = el(`<p class="muted small" role="status">${esc(rest)}</p>`);
+  const plot = el(`<div class="plot">${[top, half].map((v) => `<span style="top:${100 - v / top * 100}%" aria-hidden="true"><b>${v}</b></span>`).join("")}<div class="bars" role="group" aria-label="Emails answered over time">${bins.map((b) => `<button type="button" aria-label="${esc(b.name)}: ${n(b.sum, "email", "emails")}"><i style="height:${b.sum ? Math.max(b.sum / top * 100, 1.5) : 0}%"></i></button>`).join("")}</div></div>`);
+  plot.querySelectorAll("button").forEach((x, i) => { x.onpointerenter = x.onfocus = x.onclick = () => { read.textContent = `${bins[i].name}: ${n(bins[i].sum, "email", "emails")}`; }; });
+  plot.onpointerleave = () => { read.textContent = rest; };
+  pane.firstElementChild.append(read);
+  pane.append(plot, el(`<div class="days" aria-hidden="true">${bins.map((b, i) => `<span>${i === bins.length - 1 ? "Today" : i % every === 0 && bins.length - 1 - i >= every * .75 ? esc(b.short) : ""}</span>`).join("")}</div>`));
+}
+
+// ------------------------------------------------------------------ emails
+const keyOf = (m) => `${m.store}.${m.thread}`;
+async function viewEmails() {
+  const box = el(`<div class="inbox"><section class="list" aria-label="Conversations"><div class="find"><input type="search" placeholder="Search customer or order" aria-label="Search customer or order"></div><div class="rows"></div></section><article class="talk"></article><aside class="facts" aria-label="Details"></aside></div>`);
+  const rows = box.querySelector(".rows"), talk = box.querySelector(".talk"), facts = box.querySelector(".facts"), search = box.querySelector("input"), known = new Map(), at = store;
+  let timer, run = 0, showing = null, listAt = 0;
+  const mark = (key) => rows.querySelectorAll(".row").forEach((r) => { if (r.dataset.key === key) r.setAttribute("aria-current", "true"); else r.removeAttribute("aria-current"); });
+  const nothing = (title, text) => { talk.innerHTML = `<a class="link back" data-go href="${esc(link())}">Back to the list</a><div class="empty"><b>${title}</b><p>${text}</p></div>`; facts.replaceChildren(); };
+  const show = async (key) => {
+    const asked = Boolean(key);
+    if (!asked && phone.matches) { const back = showing; showing = null; box.classList.remove("reading"); document.body.classList.remove("reading-one"); mark(null); if (back) scrollTo(0, listAt); return; }
+    key ||= rows.querySelector(".row")?.dataset.key; // a wide screen starts on the newest conversation
+    if (!key) return nothing("No conversation open", "Conversations open here.");
+    if (phone.matches && !showing) listAt = scrollY;
+    showing = key; mark(key); box.classList.add("reading"); document.body.classList.add("reading-one"); talk.scrollTop = 0; if (phone.matches) scrollTo(0, 0);
+    const cut = key.indexOf("."), shop = key.slice(0, cut), thread = key.slice(cut + 1);
+    if (!known.has(key)) talk.innerHTML = `<p class="muted">Loading…</p>`;
+    try {
+      const m = known.get(key) || (await call("client_emails", { p_store: shop, p_find: thread, p_before: null })).find((x) => x.thread === thread);
+      if (showing !== key) return;
+      if (!m) return nothing("Conversation not found", "It may have been removed, or it belongs to another account.");
+      known.set(key, m);
+      const [label, tone] = STATUS[m.status] || ["", ""], chip = label ? `<span class="chip ${tone}">${label}</span>` : "";
+      talk.innerHTML = `<a class="link back" data-go href="${esc(link())}">Back to the list</a><h2>${esc(m.subject || "No subject")}</h2><p class="about muted small">${esc([m.customer, m.order && `Order ${m.order}`, me.stores.length > 1 && storeName(m.store)].filter(Boolean).join(", "))} ${chip}</p><ol><li class="muted">Loading…</li></ol>`;
+      facts.innerHTML = `<dl>${[["Status", chip], ["Customer", esc(m.customer)], ["Order", esc(m.order)], ["Store", esc(storeName(m.store))], ["About", esc(KIND[m.kind])], ["Last email from the customer", esc(when(m.at))]].filter(([, v]) => v).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
+      const items = await call("client_conversation", { p_store: shop, p_thread: thread });
+      if (showing !== key) return;
+      talk.querySelector("ol").innerHTML = items.map((i) => `<li class="said${i.who === "store" ? " ours" : ""}"><header><b>${i.who === "store" ? esc(storeName(m.store)) : "Customer"}</b><span>${esc(when(i.at))}</span></header><p>${i.text ? esc(i.text) : i.who === "store" ? "Our team replied from your Gmail. The full text is there." : "This text is only in your Gmail."}</p></li>`).join("")
+        + (m.status === "team" ? `<li class="muted small">Our team is handling this one. The reply will show up here once it is sent.</li>` : m.status === "checking" ? `<li class="muted small">A reply is ready and waiting for a final check.</li>`
+          : m.status === "elsewhere" ? `<li class="muted small">We answered this customer in another conversation. Search for ${esc(m.customer)} to read it.</li>` : m.status === "closed" ? `<li class="muted small">Closed by our team without a new reply.</li>` : "");
+    } catch (e) {
+      if (showing !== key) return;
+      console.error(e); nothing("This conversation didn't load", "Check your connection and try again.");
+      const again = el(`<button class="btn">Try again</button>`); again.onclick = () => show(key); talk.querySelector(".empty").append(again);
+    }
+  };
+  const load = async (before = null) => {
+    const mine = ++run, find = search.value.trim().replace(/^#/, "");
+    const got = await call("client_emails", { p_store: at, p_find: find || null, p_before: before });
+    if (mine !== run) return;
+    if (!before) rows.replaceChildren(); else rows.querySelector(".more")?.remove();
+    if (!got.length && !before) return rows.append(el(`<div class="empty"><b>${find ? "Nothing found" : "No emails yet"}</b><p>${find ? "Try the customer's email or the order number." : "Customer emails show up here as soon as we handle them."}</p></div>`));
+    for (const m of got) {
+      const [label, tone] = STATUS[m.status] || ["", ""], key = keyOf(m); known.set(key, m);
+      rows.append(el(`<a class="row" data-go data-key="${esc(key)}" href="${esc(link({ view: "emails", store: at, open: key }))}"><b>${esc(m.customer)}</b><span class="sub">${esc(m.subject || "No subject")}</span>${!at && me.stores.length > 1 ? `<span class="sub">${esc(storeName(m.store))}</span>` : ""}<span class="meta"><span class="chip ${tone}">${label}</span><span class="muted small">${esc(when(m.at))}</span></span></a>`));
+    }
+    if (got.length === 40) { const more = el(`<div class="more"><button class="btn">Show older emails</button></div>`); more.firstElementChild.onclick = () => load(got.at(-1).at).catch(broken); rows.append(more); }
+    mark(showing);
+  };
+  const broken = (e) => { console.error(e); rows.querySelector(".more")?.remove(); rows.querySelector(".err")?.remove(); const p = el(`<p class="err more">The list didn't load. <button class="link">Try again</button></p>`); p.querySelector("button").onclick = () => load().catch(broken); rows.append(p); };
+  search.oninput = () => { clearTimeout(timer); timer = setTimeout(() => load().catch(broken), 250); };
+  await load();
+  inbox = { store: at, box, show };
+  return [bar(), box];
+}
+
+// ------------------------------------------------------------------ refunds
+function askCard(r) {
+  const card = el(`<article class="ask"><div><h2>Refund ${esc(r.amount)}?</h2><p class="muted">${esc([r.order && `Order ${r.order}`, r.customer, storeName(r.store)].filter(Boolean).join(", "))}</p>
+      <p class="why"><b>${esc(r.reason)}.</b> ${esc(r.note || "")}</p><a class="link" data-go style="display:inline-block" href="${esc(link({ view: "emails", open: keyOf(r) }))}">Read the conversation</a></div>
+    <div class="do"><button class="btn go" data-ok="1">Approve</button><button class="btn" data-ok="">Decline</button></div></article>`);
+  card.querySelectorAll("[data-ok]").forEach((b) => b.onclick = () => {
+    const ok = Boolean(b.dataset.ok);
+    card.querySelector(".sure")?.remove();
+    const sure = el(`<form class="sure"><label for="note-${r.id}"><b>${ok ? `Approve the refund of ${esc(r.amount)}?` : "Decline this refund?"}</b> ${ok ? "Our team tells the customer and makes the refund in Shopify." : "Tell us why, so our team can explain it to the customer."}</label>
+      <textarea id="note-${r.id}" maxlength="500" ${ok ? `placeholder="Note for our team (optional)"` : `required placeholder="For example: the parcel shows as delivered, ask for photos first"`}></textarea>
+      <div><button class="btn go" type="submit">${ok ? "Yes, approve" : "Yes, decline"}</button><button class="btn" type="button">Go back</button></div><p class="err small" role="alert"></p></form>`);
+    sure.querySelector('[type="button"]').onclick = () => sure.remove();
+    sure.onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (!ok && !sure.querySelector("textarea").value.trim()) { sure.querySelector(".err").textContent = "Write the reason first."; return; }
+      sure.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+      try {
+        const status = await call("client_decide_refund", { p_id: r.id, p_ok: ok, p_note: sure.querySelector("textarea").value });
+        card.replaceChildren(el(`<p role="status">${status ? `<span class="chip ${ok ? "ok" : "no"}">${ok ? "Approved" : "Declined"}</span> ${esc([r.amount, r.order].filter(Boolean).join(", "))}. We let our team know.` : "This refund was already decided or withdrawn. Reload the page to see it."}</p>`));
+        call("client_refunds").then(countRefunds).catch(() => {});
+      } catch { sure.querySelectorAll("button").forEach((x) => { x.disabled = false; }); sure.querySelector(".err").textContent = "Your answer wasn't saved. Try again."; }
+    };
+    card.append(sure); sure.querySelector("textarea").focus({ preventScroll: true });
+  });
+  return card;
+}
+async function viewRefunds() {
+  const all = await call("client_refunds");
+  countRefunds(all);
+  const rows = all.filter((r) => !store || r.store === store), waiting = rows.filter((r) => r.status === "pending"), past = rows.filter((r) => r.status !== "pending");
+  const out = [bar(waiting.length ? `<span class="muted small">${n(waiting.length, "refund needs", "refunds need")} your answer</span>` : "")];
+  if (waiting.length) { const s = el(`<section class="cards" aria-label="Waiting for you"></section>`); s.append(...waiting.map(askCard)); out.push(s); }
+  else out.push(el(`<div class="empty"${past.length ? ` style="flex:none"` : ""}><b>Nothing to decide</b><p>When a customer needs a refund, we ask you here first and send you an email.</p></div>`));
+  if (past.length) out.push(el(`<section class="pane"${waiting.length ? "" : ` style="border-top:1px solid var(--line)"`}><header><h2>Already decided</h2></header><table class="past"><thead><tr><th>Refund</th><th>Order</th><th>Reason</th><th>Your answer</th><th>When</th></tr></thead><tbody>${past.map((r) =>
+    `<tr><td><b>${esc(r.amount)}</b></td><td>${esc(r.order || r.customer)}${me.stores.length > 1 ? `<br><span class="muted small">${esc(storeName(r.store))}</span>` : ""}</td><td>${esc(r.reason)}</td><td><span class="chip ${r.status === "approved" ? "ok" : "no"}">${r.status === "approved" ? "Approved" : "Declined"}</span>${r.answer ? `<br><span class="muted small">${esc(r.answer)}</span>` : ""}</td><td class="muted">${esc(when(r.decided_at))}</td></tr>`).join("")}</tbody></table></section>`));
+  return out;
+}
+
+// ------------------------------------------------------------------ payments
+const euro = (cents) => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(cents / 100);
+const isLate = (b) => Boolean(b.due) && Date.now() >= new Date(b.due);
+// Periods and due dates end at midnight in Lisbon, so the last day is one second before.
+const day = (iso, last, opt) => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", day: "numeric", month: "long", ...opt }).format(new Date(new Date(iso) - (last ? 1000 : 0)));
+function period(b) {
+  const from = day(b.from), to = day(b.to, true);
+  return from === to ? to : from.split(" ")[1] === to.split(" ")[1] ? `${from.split(" ")[0]} to ${to}` : `${from} to ${to}`;
+}
+const usage = (x) => `${n(x.emails, "email", "emails")} answered${x.cases ? `, ${n(x.cases, "case", "cases")} handled by our team` : ""}`;
+async function loadBills() {
+  const bills = await call("client_bills");
+  setCount("payments", bills.filter((b) => b.status === "open").length);
+  return bills;
+}
+function billCard(b) {
+  const late = isLate(b), all = { emails: b.lines.reduce((t, x) => t + x.emails, 0), cases: b.lines.reduce((t, x) => t + x.cases, 0) };
+  return el(`<article class="ask"><div><h2>${euro(b.cents)} for ${esc(period(b))}</h2><p class="muted">${esc(usage(all))}</p>
+      <p class="why">${late ? `<span class="chip no">Overdue</span> It was due on ${esc(day(b.due, true))}. Please pay it today.` : b.due ? `Please pay by ${esc(day(b.due, true, { weekday: "long" }))}.` : "The payment link will be here in a few minutes."}</p></div>
+    <div class="do">${b.url ? `<a class="btn go" href="${esc(b.url)}" target="_blank" rel="noopener">Pay by card</a>` : ""}</div>
+    ${b.lines.length > 1 ? `<ul>${b.lines.map((x) => `<li><span>${esc(x.name)}<br><span class="muted small">${esc(usage(x))}</span></span><b>${euro(x.total_cents)}</b></li>`).join("")}</ul>` : ""}</article>`);
+}
+async function viewPayments() {
+  const bills = await loadBills(), due = bills.filter((b) => b.status === "open"), past = bills.filter((b) => b.status === "paid"), cycles = me.cycles || [];
+  const rhythm = cycles.length !== 1 ? "" : cycles[0] === "semanal" ? "Bills come every Monday." : "Bills come on the 1st of each month.";
+  const out = [bar(rhythm && `<span class="muted small">${rhythm}</span>`)];
+  if (due.length) { const s = el(`<section class="cards" aria-label="Bills to pay"></section>`); s.append(...due.reverse().map(billCard)); out.push(s); } // the oldest first
+  else out.push(el(`<div class="empty"${past.length ? ` style="flex:none"` : ""}><b>Nothing to pay</b><p>Your next bill shows up here. It covers the emails we answered and the cases our team handled.</p></div>`));
+  if (past.length) out.push(el(`<section class="pane"${due.length ? "" : ` style="border-top:1px solid var(--line)"`}><header><h2>Paid</h2></header><table class="past"><thead><tr><th>Bill</th><th>Period</th><th>What it covers</th><th>Paid on</th></tr></thead><tbody>${past.map((b) =>
+    `<tr><td><b>${euro(b.cents)}</b></td><td>${esc(period(b))}</td><td>${b.lines.map((x) => `${b.lines.length > 1 ? `${esc(x.name)}: ` : ""}${esc(usage(x))}`).join("<br>")}</td><td class="muted">${esc(day(b.paid_at))}</td></tr>`).join("")}</tbody></table></section>`));
+  return out;
+}
+
+start();
+</script>
+</body>
+</html>
