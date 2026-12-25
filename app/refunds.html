@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-I6u5aMoanzVfTWJTGqBtgFbJVL+kEoiCXkWv0M5BDN4='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-HCg/6N1eqEPMl3oMJZmowwdzc5icFd7KJG1xteg0EPM='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -77,7 +77,7 @@
   .kpis > div { background: var(--bg); padding: 20px var(--pad) 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
   .kpis dt { color: var(--muted); font-size: 15px; line-height: 1.35; } .kpis dd { font: 700 30px/1.1 Archivo, sans-serif; letter-spacing: -.02em; white-space: nowrap; } .kpis dd.none { font: 500 16px/1.5 Inter, sans-serif; letter-spacing: 0; color: var(--muted); }
   .split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
-  .split.grow { flex: 1; border-bottom: 0; }
+  .split.grow { flex: 1; border-bottom: 0; } .split.grow .plot { max-height: none; }
   .pane { background: var(--bg); padding: 22px var(--pad) 26px; min-width: 0; } .pane > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; margin-bottom: 14px; }
   .chart-pane { flex: 1; display: flex; flex-direction: column; }
   table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 14px; font-weight: 500; color: var(--muted); } th, td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; } th:last-child, td:last-child { padding-right: 0; } tbody tr:last-child td { border-bottom: 0; }
@@ -207,7 +207,7 @@ async function start() {
   }
   document.body.classList.add("in");
   const plans = (me.plans || []).map((p) => PLAN[p]).filter(Boolean);
-  document.getElementById("who").innerHTML = `<p><b>${esc(me.name || me.email)}</b></p>${me.name && me.email ? `<p class="small muted">${esc(me.email)}</p>` : ""}<p class="small muted">${esc([plans.length && `${plans.join(" and ")} plan`, n(me.stores.length, "store", "stores")].filter(Boolean).join(", "))}</p>`;
+  document.getElementById("who").innerHTML = `<p><b>${esc(me.name || me.email)}</b></p>${me.name && me.email ? `<p class="small muted">${esc(me.email).replace("@", "<wbr>@")}</p>` : ""}<p class="small muted">${esc([plans.length && `${plans.join(" and ")} plan`, n(me.stores.length, "store", "stores")].filter(Boolean).join(", "))}</p>`;
   if (location.pathname !== BASE + "refunds") call("client_refunds").then(countRefunds).catch(() => {});
   if (location.pathname !== BASE + "payments") loadBills().catch(() => {});
   route();
@@ -351,7 +351,7 @@ function chart(pane, byDay) {
     bins.push({ sum, name: step === 1 ? label(first) : `${label(first)} to ${label(last)}`, short: label(first) });
   }
   const max = Math.max(...bins.map((b) => b.sum), 1), best = bins.reduce((a, b) => b.sum > a.sum ? b : a);
-  let half = 1; for (let k = 1; half * 2 < max; k *= 10) half = [k, 2 * k, 3 * k, 4 * k, 5 * k, 6 * k, 8 * k, 10 * k].find((x) => x * 2 >= max) || half;
+  let half = 1; for (let k = 1; half * 2 < max; k *= 10) half = [k, 1.5 * k, 2 * k, 2.5 * k, 3 * k, 4 * k, 5 * k, 6 * k, 8 * k, 10 * k].filter(Number.isInteger).find((x) => x * 2 >= max) || half;
   const top = half * 2, every = Math.ceil(bins.length / 4), rest = best.sum ? `Busiest: ${best.name}, ${n(best.sum, "email", "emails")}` : "Answers will show up here.";
   const read = el(`<p class="muted small" role="status">${esc(rest)}</p>`);
   const plot = el(`<div class="plot">${[top, half].map((v) => `<span style="top:${100 - v / top * 100}%" aria-hidden="true"><b>${v}</b></span>`).join("")}<div class="bars" role="group" aria-label="Emails answered over time">${bins.map((b) => `<button type="button" aria-label="${esc(b.name)}: ${n(b.sum, "email", "emails")}"><i style="height:${b.sum ? Math.max(b.sum / top * 100, 1.5) : 0}%"></i></button>`).join("")}</div></div>`);
