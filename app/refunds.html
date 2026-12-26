@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-Q4/7EUfF/zum9IfM3tA2mCssczStW7DgXZwvUnp7GlU='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-THK7e6hyGBUuWgjwH2Fvd/SIqNiAeSRg2XfLaPjKSrE='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -119,7 +119,8 @@
   main > .empty { position: relative; } main > .empty > * { position: relative; }
   main > .empty::before { content: ""; position: absolute; inset: 0; background: var(--teal); opacity: .42; -webkit-mask: url(../course.webp) 50% 40% / cover no-repeat, radial-gradient(closest-side, transparent 38%, #000); -webkit-mask-composite: source-in; mask: url(../course.webp) 50% 40% / cover no-repeat intersect, radial-gradient(closest-side, transparent 38%, #000); }
   body.out main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } body.out main::after { content: ""; background: #0F1D36 url(../chart.webp) 76% 45% / auto 135%; }
-  .login { width: min(100% - 40px, 420px); margin: auto; padding-block: 40px; } .login h1 { font-size: 44px; margin: 34px 0 10px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; } #otp { font-size: 22px; letter-spacing: .18em; }
+  .login { width: min(100% - 40px, 420px); margin: auto; padding-block: 40px; } .login h1 { font-size: 44px; margin: 34px 0 10px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; } .login #gmail { margin: 0 0 18px; } #with-google { margin-top: 26px; } #with-google .btn { width: 100%; } #with-google + form { margin-top: 0; }
+  .or { display: flex; align-items: center; gap: 14px; color: var(--muted); margin: 16px 0 10px; } .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); } .login #otp { min-width: 0; width: 100%; } .login p { overflow-wrap: anywhere; } #otp { font-size: 22px; letter-spacing: .18em; }
 
   @media (min-width: 1500px) { body.in { grid-template-columns: 264px minmax(0, 1fr); } .inbox { grid-template-columns: clamp(340px, 21vw, 480px) minmax(0, 1fr) clamp(260px, 17vw, 380px); } .facts { display: block; } .talk .about { display: none; } .talk h2 { margin-bottom: 18px; } }
   @media (max-width: 1180px) { .split { grid-template-columns: minmax(0, 1fr); } }
@@ -168,6 +169,8 @@ import { createClient } from "./supabase-2.121.0.js";
 
 if (window.top !== window.self) { document.documentElement.replaceChildren(); throw new Error("This page does not open inside another page."); }
 
+// The link in the login email brings the user back here with a one-time key. It stays after the #, so it never reaches a server log.
+const arrived = new URLSearchParams(location.hash.slice(1));
 const CFG = window.TRUEHELM || {};
 const sb = createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
 const app = document.getElementById("app"), nav = document.querySelectorAll("nav a"), pick = document.getElementById("pick"), account = document.getElementById("account"), accountButton = document.getElementById("open-account");
@@ -212,7 +215,14 @@ document.addEventListener("click", (ev) => { if (!ev.target.closest(".me")) show
 async function start() {
   const { data: { session } } = await sb.auth.getSession();
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  if (!session) return showLogin();
+  if (!session) {
+    const google = await backFromGoogle();
+    if (google !== null) return google && showLogin(google);
+    const key = arrived.get("login"), broken = arrived.has("error");
+    arrived.delete("login"); arrived.delete("error");
+    if (key && !(await sb.auth.verifyOtp({ token_hash: key, type: "email" })).error) return; // SIGNED_IN calls start() again
+    return showLogin(key || broken ? "That link has expired or was already used. Ask for a new one." : "");
+  }
   try { me = await call("client_me"); } catch (e) { return fail(e); }
   if (!me) {
     document.body.className = "out";
@@ -228,34 +238,69 @@ async function start() {
   if (location.pathname !== BASE + "payments") loadBills().catch(() => {});
   route();
 }
-function showLogin() {
+// Google sends the user back to this page with a signed note of who they are. Asking Google from here, and not through the
+// login server, makes its page say meridianhelm.com. The note is only good for the visit that asked for it (state and nonce).
+const GOOGLE_FAILED = "We couldn't log you in with Google. Try again, or get a link by email.";
+async function askGoogle() {
+  const random = () => [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const trip = { state: random(), nonce: random(), path: location.pathname };
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(trip.nonce));
+  sessionStorage.setItem("mh-google", JSON.stringify(trip));
+  location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({ client_id: CFG.googleClientId, redirect_uri: location.origin + BASE, response_type: "id_token",
+    scope: "openid email", nonce: [...new Uint8Array(hash)].map((x) => x.toString(16).padStart(2, "0")).join(""), state: trip.state, prompt: "select_account" }));
+}
+// null: this visit has nothing to do with Google. "": logged in. Anything else: what went wrong.
+async function backFromGoogle() {
+  const token = arrived.get("id_token"), state = arrived.get("state");
+  if (!state) return null;
+  let trip = null;
+  try { trip = JSON.parse(sessionStorage.getItem("mh-google")); sessionStorage.removeItem("mh-google"); } catch { /* no storage: treated as a visit we didn't ask for */ }
+  for (const k of [...arrived.keys()]) arrived.delete(k);
+  if (!token || !trip || trip.state !== state) return GOOGLE_FAILED;
+  if (String(trip.path).startsWith(BASE)) history.replaceState(null, "", trip.path);
+  const { error } = await sb.auth.signInWithIdToken({ provider: "google", token, nonce: trip.nonce });
+  if (!error) return ""; // SIGNED_IN calls start() again
+  if (!/database error|not invited/i.test(error.message)) return GOOGLE_FAILED;
+  let who = "that Google account";
+  try { who = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).email || who; } catch { /* keep the general words */ }
+  return `There is no account for ${who}. Use the email you gave us, or write to ${HELP}.`;
+}
+function showLogin(problem = "") {
   document.body.className = "out"; document.title = "Log in – Meridian Helm";
   app.replaceChildren(el(`<section class="login">
     <div class="logo">${LOGO}</div>
-    <h1>Log in</h1><p class="muted" id="intro">We email you a code. There is no password to remember.</p>
+    <h1>Log in</h1><p class="muted" id="intro">${CFG.googleClientId ? "Use your Google account, or get a link by email. There is no password to remember." : "We email you a link. Click it and you're in, with no password to remember."}</p>
+    ${CFG.googleClientId ? `<div id="with-google"><button class="btn" type="button">Continue with Google</button><p class="or"><span>or</span></p></div>` : ""}
     <form id="ask"><label for="email">Your email</label><input id="email" type="email" required autocomplete="email" placeholder="name@yourstore.com">
-      <button class="btn go" type="submit">Email me a code</button><p class="small" id="ask-say" role="status"></p></form>
-    <form id="code" hidden><label for="otp">Code from the email</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
-      <button class="btn go" type="submit">Log in</button><p class="small err" id="code-say" role="status"></p>
+      <button class="btn go" type="submit">Email me a login link</button><p class="small err" id="ask-say" role="status">${esc(problem)}</p></form>
+    <form id="code" hidden><a class="btn go" id="gmail" target="_blank" rel="noopener" hidden>Open Gmail</a>
+      <label for="otp">Reading the email on another device? Type the code here</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+      <button class="btn" type="submit">Log in with the code</button><p class="small err" id="code-say" role="status"></p>
       <button class="link" type="button" id="again">Use another email</button></form></section>`));
   const ask = app.querySelector("#ask"), code = app.querySelector("#code"), say = app.querySelector("#ask-say"), codeSay = app.querySelector("#code-say");
   let email = "";
+  const google = app.querySelector("#with-google");
+  if (google) google.querySelector("button").onclick = () => askGoogle().catch(() => { say.className = "small err"; say.textContent = GOOGLE_FAILED; });
   ask.onsubmit = async (ev) => {
     ev.preventDefault();
     email = app.querySelector("#email").value.trim();
     const button = ask.querySelector("button"); button.disabled = true; say.textContent = "";
-    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + BASE } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
     button.disabled = false;
     const wait = error?.message.match(/after (\d+) seconds/)?.[1];
     // An email we don't know gets the same answer as one we do, so nobody can test who our clients are.
     if (error && !/database error|not invited/i.test(error.message)) {
       say.className = "small err";
-      say.textContent = wait ? `We just sent you a code. Check your inbox, or wait ${wait} seconds to ask again.` : /rate limit/i.test(error.message) ? "Too many codes were sent in the last hour. Try again later." : `We couldn't send the email. Try again, or write to ${HELP}.`;
+      say.textContent = wait ? `We just sent you a link. Check your inbox, or wait ${wait} seconds to ask again.` : /rate limit/i.test(error.message) ? "Too many emails were sent in the last hour. Try again later." : `We couldn't send the email. Try again, or write to ${HELP}.`;
       return;
     }
     ask.hidden = true; code.hidden = false;
-    app.querySelector("#intro").textContent = `If ${email} has an account, a code is on its way. It can take a minute. Check spam too.`;
-    app.querySelector("#otp").focus();
+    if (google) google.hidden = true;
+    app.querySelector("#intro").textContent = `If ${email} has an account, a login link is on its way. It can take a minute. Check spam too.`;
+    const gmail = app.querySelector("#gmail");
+    gmail.hidden = !/@(gmail|googlemail)\.com$/i.test(email);
+    gmail.href = `https://mail.google.com/mail/?authuser=${encodeURIComponent(email)}#search/${encodeURIComponent('in:anywhere newer_than:1h subject:"Meridian Helm"')}`;
+    (gmail.hidden ? app.querySelector("#otp") : gmail).focus();
   };
   code.onsubmit = async (ev) => {
     ev.preventDefault();
@@ -265,7 +310,7 @@ function showLogin() {
     const { error } = await sb.auth.verifyOtp({ email, token, type: "email" });
     if (error) codeSay.textContent = "That code is wrong or has expired. Check the numbers, or ask for a new one.";
   };
-  app.querySelector("#again").onclick = showLogin;
+  app.querySelector("#again").onclick = () => showLogin();
 }
 async function logout() { await sb.auth.signOut(); me = null; inbox = null; showAccount(false); history.replaceState(null, "", BASE); showLogin(); }
 document.getElementById("out").onclick = logout;
