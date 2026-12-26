@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-G/vMncOFBtar5ohb5Wk2uQF04JtnyCH2QLB5VKs+erM='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-Q4/7EUfF/zum9IfM3tA2mCssczStW7DgXZwvUnp7GlU='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -367,8 +367,8 @@ async function viewOverview() {
     try {
       if (!talks.has(key)) talks.set(key, await call("client_conversation", { p_store: m.store, p_thread: m.thread }));
       const said = talks.get(key), last = (who) => said.filter((x) => x.who === who).at(-1);
-      asked.textContent = brief(last("customer")?.text) || "The text of this email is only in your Gmail.";
-      if (!yet) reply.textContent = brief(last("store")?.text) || "Our team replied from your Gmail.";
+      asked.textContent = brief(last("customer")?.text) || "The text of this email is only in your inbox.";
+      if (!yet) reply.textContent = brief(last("store")?.text) || "Our team replied from your inbox.";
     } catch (e) { console.error(e); asked.textContent = "Open the conversation to read it."; }
   });
 
@@ -436,7 +436,7 @@ async function viewEmails() {
       facts.innerHTML = `<dl>${[["Status", chip], ["Customer", esc(m.customer)], ["Order", esc(m.order)], ["Store", esc(storeName(m.store))], ["About", esc(KIND[m.kind])], ["Last email from the customer", esc(when(m.at))]].filter(([, v]) => v).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
       const items = await call("client_conversation", { p_store: shop, p_thread: thread });
       if (showing !== key) return;
-      talk.querySelector("ol").innerHTML = items.map((i) => `<li class="said${i.who === "store" ? " ours" : ""}"><header><b>${i.who === "store" ? esc(storeName(m.store)) : "Customer"}</b><span>${esc(when(i.at))}</span></header><p>${i.text ? esc(i.text) : i.who === "store" ? "Our team replied from your Gmail. The full text is there." : "This text is only in your Gmail."}</p></li>`).join("")
+      talk.querySelector("ol").innerHTML = items.map((i) => `<li class="said${i.who === "store" ? " ours" : ""}"><header><b>${i.who === "store" ? esc(storeName(m.store)) : "Customer"}</b><span>${esc(when(i.at))}</span></header><p>${i.text ? esc(i.text) : i.who === "store" ? "Our team replied from your inbox. The full text is there." : "This text is only in your inbox."}</p></li>`).join("")
         + (m.status === "team" ? `<li class="muted small">Our team is handling this one. The reply will show up here once it is sent.</li>` : m.status === "checking" ? `<li class="muted small">A reply is ready and waiting for a final check.</li>`
           : m.status === "elsewhere" ? `<li class="muted small">We answered this customer in another conversation. Search for ${esc(m.customer)} to read it.</li>` : m.status === "closed" ? `<li class="muted small">Closed by our team without a new reply.</li>` : "");
     } catch (e) {
