@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-zLOcZX1uiiExdZisMw4gl/A7hEWH5TlUkd7rZjcRAe4='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-WcLGsnHzf2V3ShwFY9HCf11cyKxpI1YXpWRXi6lFfqA='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -119,12 +119,17 @@
   main > .empty { position: relative; } main > .empty > * { position: relative; }
   main > .empty::before { content: ""; position: absolute; inset: 0; background: var(--teal); opacity: .42; -webkit-mask: url(../course.webp) 50% 40% / cover no-repeat, radial-gradient(closest-side, transparent 38%, #000); -webkit-mask-composite: source-in; mask: url(../course.webp) 50% 40% / cover no-repeat intersect, radial-gradient(closest-side, transparent 38%, #000); }
   body.out main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } body.out main::after { content: ""; background: #0F1D36 url(../chart.webp) 76% 45% / auto 135%; }
+  .now { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 26px clamp(28px, 5vw, 110px); padding: 30px var(--pad) 28px; border-bottom: 1px solid var(--line); } .now .lead { display: grid; align-content: start; gap: 12px; } .now h2 { font-size: clamp(34px, 24px + 1.5vw, 58px); font-weight: 640; font-stretch: 114%; letter-spacing: -.03em; line-height: 1.05; } .now .lead p { max-width: 46ch; } .now .tally { min-width: 0; display: grid; gap: 14px; } .now .tally > p { max-width: 80ch; } .now > .more-bill { grid-column: 1 / -1; } .now > .more-bill:has(> [hidden]) { display: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; } .sums .num:last-child, .sums th.num { text-align: right; } .sums td, .sums th { padding-block: 9px; } .sums .shop th { color: var(--ink); font-weight: 600; font-size: inherit; padding-top: 18px; } .sums .shop td { padding-top: 18px; } .sums tfoot th, .sums tfoot td { border: 0; color: var(--ink); font-size: 18px; font-weight: 640; padding-top: 14px; }
+  .more-bill { flex: 1 1 100%; min-width: 0; } .tools { display: flex; flex-wrap: wrap; gap: 6px 26px; } .tools .link { min-height: 40px; } .every { margin-top: 14px; display: grid; gap: 26px; } .every h3 { font-size: 16px; margin-bottom: 4px; } .items { font-size: 15px; } .items td { overflow-wrap: anywhere; } .items td:first-child, .items .ref { white-space: nowrap; }
+  .line { border-top: 1px solid var(--line); } .paid li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); } .paid li:last-child { border: 0; } .paid .more-bill { grid-column: 2 / -1; }
+  #paper { display: none; }
   .login { width: min(100% - 40px, 420px); margin: auto; padding-block: 40px; } .login h1 { font-size: 44px; margin: 34px 0 10px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; } .login #gmail { margin: 0 0 18px; } #with-google { margin-top: 26px; } #with-google .btn { width: 100%; gap: 12px; } #with-google + form { margin-top: 0; }
   .or { display: flex; align-items: center; gap: 14px; color: var(--muted); margin: 16px 0 10px; } .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); } .login #otp { min-width: 0; width: 100%; } .login p { overflow-wrap: anywhere; } #otp { font-size: 22px; letter-spacing: .18em; }
 
   @media (min-width: 1500px) { body.in { grid-template-columns: 264px minmax(0, 1fr); } .inbox { grid-template-columns: clamp(340px, 21vw, 480px) minmax(0, 1fr) clamp(260px, 17vw, 380px); } .facts { display: block; } .talk .about { display: none; } .talk h2 { margin-bottom: 18px; } }
   @media (max-width: 1180px) { .split { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 860px) {
+  @media screen and (max-width: 860px) {
     body.in { display: block; } main { min-height: 0; }
     .side { height: auto; overflow: visible; flex-direction: row; align-items: center; gap: 12px; padding: 9px var(--pad); border-right: 0; border-bottom: 1px solid var(--line); }
     .side .logo { padding: 0; font-size: 0; gap: 0; } .pick { flex: 1; min-width: 0; } .pick b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0; }
@@ -138,7 +143,19 @@
     .inbox { display: block; height: auto; } .list { border: 0; display: block; } .rows { overflow: visible; } .talk { display: none; overflow: visible; padding-top: 14px; background: none; } .inbox.reading .list { display: none; } .inbox.reading .talk { display: block; } .back { display: inline-block; } .reading-one .bar { display: none; } .said { max-width: 94%; }
     .ask { padding-block: 20px; } .ask > :first-child { flex-basis: 100%; } .ask .do { flex: 1 1 100%; justify-content: stretch; } .ask .do .btn { flex: 1; }
     .past thead { display: none; } .past, .past tbody, .past tr, .past td { display: block; } .past tr { padding: 13px 0; border-bottom: 1px solid var(--line); } .past tr:last-child { border: 0; } .past td { border: 0; padding: 1px 0; }
+    .now { grid-template-columns: minmax(0, 1fr); padding-block: 22px 20px; } .now h2 { font-size: 40px; } .paid li { grid-template-columns: minmax(0, 1fr) auto; } .paid li > span:nth-child(2) { grid-area: 2 / 1 / 3 / -1; } .paid li > .muted { grid-area: 1 / 2; } .paid .more-bill { grid-column: 1 / -1; }
+    .items thead { display: none; } .items, .items tbody { display: block; } .items tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .items tr:last-child { border: 0; } .items td, .items td:last-child { border: 0; padding: 0; width: auto; white-space: normal; } .items td:first-child { color: var(--muted); font-size: 14px; } .items td:nth-child(n+3) { grid-column: 1 / -1; }
     .shops thead { display: none; } .shops tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 13px 0; border-bottom: 1px solid var(--line); } .shops tbody tr:last-child { border: 0; } .shops td, .shops td:last-child { border: 0; padding: 0; width: auto; } .shops td:last-child { grid-area: 1 / 2; } .shops .num { text-align: left; grid-column: 1 / -1; font-size: 14.5px; color: var(--muted); } .shops .num::before { content: attr(data-l) ": "; }
+  }
+  @media print {
+    @page { size: A4; margin: 15mm 15mm 16mm; }
+    :root, :root[data-theme] { color-scheme: light !important; background: #fff !important; }
+    html, body, body.in { background: #fff !important; color: #13233F !important; display: block !important; min-height: 0 !important; font-size: 10.5pt; } body > :not(#paper) { display: none !important; }
+    #paper { display: block; --ink: #13233F; --muted: #4B5B73; --line: #D5DBE3; --teal: #0E7A70; color: var(--ink); line-height: 1.45; }
+    #paper > header { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 2px solid var(--ink); padding-bottom: 12px; } #paper .logo { color: var(--ink); } #paper h1 { font-size: 19pt; letter-spacing: -.02em; } #paper h2 { font-size: 13pt; margin: 22px 0 2px; } #paper h3 { font-size: 11pt; margin: 14px 0 2px; break-after: avoid; }
+    #paper dl { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 24px; margin: 16px 0 14px; } #paper dt { color: var(--muted); font-size: 9pt; } #paper dd { font-weight: 600; overflow-wrap: anywhere; } #paper p { color: var(--muted); font-size: 9.5pt; margin-top: 8px; max-width: none; }
+    #paper table { width: 100%; } #paper th, #paper td { padding: 5px 12px 5px 0; font-size: 9.5pt; border-color: var(--line); } #paper .num:last-child, #paper td:last-child, #paper th:last-child { padding-right: 0; } #paper .sums th, #paper .sums td { padding-block: 7px; font-size: 10.5pt; } #paper .sums tfoot th, #paper .sums tfoot td { font-size: 13pt; } #paper thead { display: table-header-group; } #paper tr { break-inside: avoid; }
+    #paper .items td:first-child { width: 88px; } #paper footer { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 4px; break-inside: avoid; }
   }
 </style>
 </head>
@@ -187,8 +204,11 @@ const when = (iso) => {
 const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 const wait = (mins) => mins == null ? null : mins < 60 ? `${Math.round(mins)} min` : mins < 2880 ? `${Math.floor(mins / 60)} h${mins < 600 && Math.round(mins % 60) ? ` ${Math.round(mins % 60)} min` : ""}` : `${Math.round(mins / 1440)} days`;
 const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const asked = new Map(); // what is on the screen and the answer it was drawn from, to notice when something changes
+const same = (data) => JSON.stringify(data, (k, v) => k === "updated" ? undefined : v) ?? "";
 async function call(fn, args) {
   const { data, error, status } = await sb.rpc(fn, args);
+  if (!error && fn !== "client_decide_refund") asked.set(`${fn} ${JSON.stringify(args)}`, [fn, args, same(data)]);
   if (!error) return data;
   // Without a session the database refuses everything. That is not a page that failed to load: the user has to log in again.
   if ((status === 401 || status === 403) && !(await sb.auth.getSession()).data.session) { ended(); return new Promise(() => {}); }
@@ -215,6 +235,7 @@ document.addEventListener("click", (ev) => { if (!ev.target.closest(".me")) show
 
 // ------------------------------------------------------------------ log in
 async function start() {
+  checking = false; // a check cut short by a log out must not stop the next ones
   const { data: { session } } = await sb.auth.getSession();
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   if (!session) {
@@ -350,6 +371,29 @@ function route() {
   if (view === "emails" && inbox?.store === store && inbox.box.isConnected) return inbox.show(open);
   return render();
 }
+/** Once a minute, and when the user comes back to the page, ask again for what is on the screen. Draw it again only if something changed. */
+let checking = false, checkedAt = Date.now();
+async function refresh() {
+  if (!me || checking || document.hidden) return;
+  checking = true; checkedAt = Date.now();
+  const mine = turn, before = [...asked];
+  try {
+    const now = await Promise.all(before.map(([, [fn, args]]) => call(fn, args)));
+    if (!me || mine !== turn) return;
+    const changed = before.filter(([, [, , was]], i) => was !== same(now[i])).map(([key]) => key);
+    const running = before.findIndex(([, [fn]]) => fn === "client_running");
+    if (running >= 0) app.querySelectorAll("[data-updated]").forEach((x) => { x.textContent = when(now[running]?.[Number(x.dataset.updated)]?.updated || new Date()); });
+    if (!changed.length) return;
+    before.forEach(([, [fn]], i) => { if (fn === "client_refunds") countRefunds(now[i]); if (fn === "client_bills") countBills(now[i]); });
+    // Never take the page away from someone who is writing. What changed stays marked, so the next minute tries again.
+    if (app.querySelector(".sure") || app.contains(document.activeElement) && document.activeElement.matches("input, textarea")) { before.forEach(([key, was]) => { if (changed.includes(key)) asked.set(key, was); }); return; }
+    if (changed.some((key) => key.startsWith("client_me "))) return start();
+    if (view === "emails" && inbox?.box.isConnected) return inbox.reload(changed);
+    const at = scrollY; await render(); scrollTo(0, at);
+  } catch (e) { console.error(e); } finally { checking = false; }
+}
+setInterval(refresh, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - checkedAt > 10000) refresh(); });
 function go(href) { if (href !== location.pathname + location.search) history.pushState(null, "", href); const same = view === "emails" && inbox?.box.isConnected; route(); if (!same || view !== "emails") scrollTo(0, 0); }
 addEventListener("popstate", () => { if (me) route(); });
 document.addEventListener("click", (ev) => {
@@ -367,6 +411,7 @@ function drawPick() {
 let turn = 0;
 async function render() {
   const mine = ++turn;
+  for (const [key, [fn]] of asked) if (fn !== "client_me") asked.delete(key);
   inbox = null; document.body.classList.remove("reading-one");
   app.setAttribute("aria-busy", "true");
   try {
@@ -381,6 +426,7 @@ function fail(e) {
   app.querySelector("button").onclick = () => me ? render() : start();
 }
 function setCount(page, count) { const c = document.getElementById(`n-${page}`); c.hidden = !count; c.textContent = count; c.setAttribute("aria-label", `${count} waiting for you`); }
+const countBills = (all) => setCount("payments", all.filter((b) => b.status === "open").length);
 const countRefunds = (all) => setCount("refunds", all.filter((r) => r.status === "pending").length);
 const bar = (extra = "", tools = "") => el(`<header class="bar"><div><h1>${PAGES[view][0]}</h1>${extra}</div>${tools}</header>`);
 
@@ -399,10 +445,10 @@ async function viewOverview() {
   const out = [bar(one ? `<span class="chip ${state[1]}">${state[0]}</span><span class="muted small">${state[2]}</span>` : "",
     `<nav class="seg" aria-label="Period">${[7, 30, 90].map((d) => `<a data-go href="${esc(link({ days: d }))}"${d === days ? ` aria-current="true"` : ""}>${d} days</a>`).join("")}</nav>`)];
 
-  const ask = refunds.filter((r) => r.status === "pending" && (!store || r.store === store)), late = bills.filter((b) => b.status === "open" && isLate(b)), yours = ask.length + late.length;
+  const ask = refunds.filter((r) => r.status === "pending" && (!store || r.store === store)), due = bills.filter((b) => b.status === "open" && b.url), yours = ask.length + due.length;
   const todo = ask.slice(0, 3).map((r) => [`Refund ${r.amount}?`, [r.reason, r.order && `order ${r.order}`, many && storeName(r.store)].filter(Boolean).join(", "), link({ view: "refunds" }), "Decide"]);
   if (ask.length > 3) todo.push([`${ask.length - 3} more ${ask.length === 4 ? "refund" : "refunds"}`, "", link({ view: "refunds" }), "See all"]);
-  late.forEach((b) => todo.push(["A bill is overdue", `It was due on ${day(b.due, true)}`, link({ view: "payments" }), "See the bill"]));
+  due.forEach((b) => todo.push([isLate(b) ? "A bill is overdue" : `Your bill is ready: ${euro(b.cents)}`, isLate(b) ? `It was due on ${day(b.due, true)}` : b.due ? `Please pay by ${day(b.due, true, { weekday: "long" })}` : "", link({ view: "payments" }), "See the bill"]));
   if (todo.length) out.push(el(`<ul class="todo" aria-label="Waiting for you">${todo.map(([a, b, href, text]) => `<li><span><b>${esc(a)}</b> ${esc(b)}</span><a data-go href="${esc(href)}">${text}</a></li>`).join("")}</ul>`));
 
   // The page opens by saying how things are, in one sentence, with the days next to it.
@@ -515,9 +561,15 @@ async function viewEmails() {
     mark(showing);
   };
   const broken = (e) => { console.error(e); rows.querySelector(".more")?.remove(); rows.querySelector(".err")?.remove(); const p = el(`<p class="err more">The list didn't load. <button class="link">Try again</button></p>`); p.querySelector("button").onclick = () => load().catch(broken); rows.append(p); };
+  const reload = async (changed) => {
+    const list = changed.some((key) => key.startsWith("client_emails ")), top = rows.scrollTop;
+    for (const key of [...asked.keys()]) if (/^client_(emails|conversation) /.test(key)) asked.delete(key);
+    if (list && !search.value.trim()) { known.clear(); await load().catch(broken); rows.scrollTop = top; } // back to the newest ones: older pages load again with the button
+    if (showing && changed.some((key) => /^client_(emails|conversation) /.test(key))) { known.delete(showing); const reading = talk.scrollTop, page = scrollY; await show(showing); talk.scrollTop = reading; if (phone.matches) scrollTo(0, page); }
+  };
   search.oninput = () => { clearTimeout(timer); timer = setTimeout(() => load().catch(broken), 250); };
   await load();
-  inbox = { store: at, box, show };
+  inbox = { store: at, box, show, reload };
   return [bar(), box];
 }
 
@@ -571,7 +623,7 @@ function period(b) {
 const usage = (x) => `${n(x.emails, "email", "emails")} answered${x.cases ? `, ${n(x.cases, "case", "cases")} handled by our team` : ""}`;
 async function loadBills() {
   const bills = await call("client_bills");
-  setCount("payments", bills.filter((b) => b.status === "open").length);
+  countBills(bills);
   return bills;
 }
 function billCard(b) {
@@ -581,14 +633,80 @@ function billCard(b) {
     <div class="do">${b.url ? `<a class="btn go" href="${esc(b.url)}" target="_blank" rel="noopener">Pay by card</a>` : ""}</div>
     ${b.lines.length > 1 ? `<ul>${b.lines.map((x) => `<li><span>${esc(x.name)}<br><span class="muted small">${esc(usage(x))}</span></span><b>${euro(x.total_cents)}</b></li>`).join("")}</ul>` : ""}</article>`);
 }
+const price = (x) => euro(Math.round(Number(x) * 100));
+/** The sum behind a bill, line by line: how many, at what price, how much. */
+function sums(b) {
+  const row = (what, count, each, cents) => `<tr><td>${what}</td><td class="num">${count}</td><td class="num">${each}</td><td class="num">${euro(cents)}</td></tr>`;
+  return `<table class="sums"><thead><tr><th>What</th><th class="num">How many</th><th class="num">Price each</th><th class="num">Amount</th></tr></thead>${b.lines.map((x) => {
+    const emails = Math.round(x.emails * Number(x.per_email) * 100), cases = Math.round(x.cases * Number(x.per_case) * 100);
+    return `<tbody>${b.lines.length > 1 ? `<tr class="shop"><th colspan="3" scope="rowgroup">${esc(x.name)}</th><td class="num"><b>${euro(x.total_cents)}</b></td></tr>` : ""}${row("Emails answered", x.emails, price(x.per_email), emails)}${row("Cases handled by our team", x.cases, price(x.per_case), cases)}${x.discount_cents ? row(`First month discount${x.discount_pct ? `, ${x.discount_pct}%` : ""}`, "", "", -x.discount_cents) : ""}</tbody>`; }).join("")}
+    <tfoot><tr><th colspan="3" scope="row">Total</th><td class="num"><b>${euro(b.cents)}</b></td></tr></tfoot></table>`;
+}
+const WHAT_IS_A_CASE = "A case is a conversation our team had to handle by hand, such as a return or a complaint. It counts once a month, however many emails it takes.";
+/** Every email and case in a bill. `paper`: without links, for the PDF. */
+function itemised(b, items, paper) {
+  const table = (title, rows, about) => `<section><h3>${title} (${rows.length})</h3>${rows.length ? `<table class="items"><thead><tr><th>When</th>${b.lines.length > 1 ? "<th>Store</th>" : ""}<th>Order</th><th>Subject</th>${about ? "<th>About</th>" : ""}</tr></thead><tbody>${rows.map((x) =>
+    `<tr><td>${esc(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(x.at)))}</td>${b.lines.length > 1 ? `<td>${esc(storeName(x.store))}</td>` : ""}<td class="ref">${esc(x.order || "No number")}</td><td>${paper ? esc(x.subject || "No subject") : `<a data-go href="${esc(link({ view: "emails", store: null, open: keyOf(x) }))}">${esc(x.subject || "No subject")}</a>`}</td>${about ? `<td class="ref">${esc(KIND[x.kind] || "Other")}</td>` : ""}</tr>`).join("")}</tbody></table>` : `<p class="muted">None in this period.</p>`}</section>`;
+  return table("Emails answered", items.emails, false) + table("Cases handled by our team", items.cases, true);
+}
+const itemsOf = async (b) => (await call("client_bill_items", { p_id: b.id ?? null })) || { emails: [], cases: [] };
+const isRunning = (b) => b.id == null;
+/** A clean page on white, which the browser saves as a PDF or prints. */
+function paper(b, items) {
+  const upTo = isRunning(b) ? new Date(b.updated) : null, span = period(isRunning(b) ? { from: b.from, to: b.updated } : b), name = isRunning(b) ? `Meridian Helm statement so far, ${span}` : `Meridian Helm statement ${b.id}, ${span}`;
+  const facts = [["Client", me.name || me.email], me.name && me.email && ["Email", me.email], ["Period", `${span} ${new Date(new Date(isRunning(b) ? b.updated : b.to) - 1000).getFullYear()}`],
+    ["Status", isRunning(b) ? `Not billed yet. The next bill comes on ${day(b.next, false, { weekday: "long" })}.` : b.status === "paid" ? `Paid on ${day(b.paid_at, false, { year: "numeric" })}` : b.due ? `To pay by ${day(b.due, true, { year: "numeric" })}` : "To pay"],
+    !isRunning(b) && ["Statement number", b.id]].filter(Boolean);
+  document.getElementById("paper")?.remove();
+  document.body.append(el(`<article id="paper" lang="en"><header><div class="logo">${LOGO}</div><h1>${isRunning(b) ? "Statement so far" : "Billing statement"}</h1></header>
+    <dl>${facts.map(([a, x]) => `<div><dt>${a}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>${sums(b)}<p>${WHAT_IS_A_CASE}</p>${isRunning(b) ? `<p>Counted up to ${esc(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Lisbon", dateStyle: "long", timeStyle: "short" }).format(upTo))}, Lisbon time.</p>` : ""}
+    <h2>Everything in this ${isRunning(b) ? "statement" : "bill"}</h2><p>All times are Lisbon time.</p>${itemised(b, items, true)}
+    <footer><p>This statement explains what your Meridian Helm bill covers. It is not a tax invoice.</p><p>Questions? Write to ${HELP}.</p></footer></article>`));
+  return name;
+}
+async function savePdf(b, button) {
+  const label = button.textContent; button.disabled = true; button.textContent = "Preparing…";
+  try {
+    const name = paper(b, await itemsOf(b)), title = document.title; // the title is the name the browser gives the file
+    addEventListener("afterprint", () => { document.title = title; }, { once: true });
+    document.title = name; await document.fonts.ready; print();
+  } catch (e) { console.error(e); button.textContent = "It didn't load. Try again"; button.disabled = false; return; }
+  button.textContent = label; button.disabled = false;
+}
+const openBills = new Set(); // which ones are open, so an update does not close them
+function billTools(b) {
+  const key = b.id ?? `now${b.cycle}`, box = el(`<div class="more-bill"><div class="tools"><button class="link" type="button" aria-expanded="false">See every email and case</button><button class="link" type="button">Save as PDF</button></div><div class="every" hidden></div></div>`);
+  const [see, pdf] = box.querySelectorAll("button"), every = box.querySelector(".every");
+  const show = async (on) => {
+    if (on) openBills.add(key); else openBills.delete(key);
+    see.setAttribute("aria-expanded", on); see.textContent = on ? "Hide the list" : "See every email and case"; every.hidden = !on;
+    if (!on || every.childElementCount) return;
+    every.innerHTML = `<p class="muted">Loading…</p>`;
+    try { every.innerHTML = (b.lines.length ? sums(b) : "") + itemised(b, await itemsOf(b)); if (isRunning(b)) every.querySelector(".sums")?.remove(); } catch (e) { console.error(e); every.replaceChildren(); show(false); see.textContent = "It didn't load. Try again"; }
+  };
+  see.onclick = () => show(every.hidden); pdf.onclick = () => savePdf(b, pdf);
+  if (openBills.has(key)) show(true);
+  return box;
+}
+function runningCard(b, i) {
+  const next = day(b.next, false, { weekday: "long" }), card = el(`<section class="now" aria-label="Your next bill"><div class="lead"><h2>${euro(b.cents)} so far</h2>
+      <p>Your next bill comes on ${esc(next)}. This is what it adds up to since ${esc(day(b.from))}.</p><p class="muted small">Updated <span data-updated="${i}">${esc(when(b.updated))}</span>. It changes by itself.${b.cents < 500 ? " Bills under €5 wait for the next one." : ""}</p></div>
+    <div class="tally">${sums(b)}<p class="muted small">${WHAT_IS_A_CASE}</p></div></section>`);
+  const box = billTools(b); card.querySelector(".lead").append(box.querySelector(".tools")); card.append(box); // the list opens below, as wide as the page
+  return card;
+}
 async function viewPayments() {
-  const bills = await loadBills(), due = bills.filter((b) => b.status === "open"), past = bills.filter((b) => b.status === "paid"), cycles = me.cycles || [];
+  const [bills, running] = await Promise.all([loadBills(), call("client_running").catch(() => [])]);
+  const due = bills.filter((b) => b.status === "open"), past = bills.filter((b) => b.status === "paid"), cycles = me.cycles || [];
   const rhythm = cycles.length !== 1 ? "" : cycles[0] === "semanal" ? "Bills come every Monday." : "Bills come on the 1st of each month.";
   const out = [bar(rhythm && `<span class="muted small">${rhythm}</span>`)];
-  if (due.length) { const s = el(`<section class="cards" aria-label="Bills to pay"></section>`); s.append(...due.reverse().map(billCard)); out.push(s); } // the oldest first
-  else out.push(el(`<div class="empty"${past.length ? ` style="flex:none"` : ""}><b>Nothing to pay</b><p>Your next bill shows up here. It covers the emails we answered and the cases our team handled.</p></div>`));
-  if (past.length) out.push(el(`<section class="pane"${due.length ? "" : ` style="border-top:1px solid var(--line)"`}><header><h2>Paid</h2></header><table class="past"><thead><tr><th>Bill</th><th>Period</th><th>What it covers</th><th>Paid on</th></tr></thead><tbody>${past.map((b) =>
-    `<tr><td><b>${euro(b.cents)}</b></td><td>${esc(period(b))}</td><td>${b.lines.map((x) => `${b.lines.length > 1 ? `${esc(x.name)}: ` : ""}${esc(usage(x))}`).join("<br>")}</td><td class="muted">${esc(day(b.paid_at))}</td></tr>`).join("")}</tbody></table></section>`));
+  if (due.length) { const s = el(`<section class="cards" aria-label="Bills to pay"></section>`); s.append(...due.reverse().map((b) => { const card = billCard(b); card.append(billTools(b)); return card; })); out.push(s); } // the oldest first
+  out.push(...running.map(runningCard));
+  if (!due.length && !running.length) out.push(el(`<div class="empty"${past.length ? ` style="flex:none"` : ""}><b>Nothing to pay</b><p>Your next bill shows up here. It covers the emails we answered and the cases our team handled.</p></div>`));
+  if (past.length) {
+    const paid = el(`<section class="pane line"><header><h2>Paid</h2></header><ul class="paid">${past.map((b) => `<li><b>${euro(b.cents)}</b><span>${esc(period(b))}<br><span class="muted small">${b.lines.map((x) => `${b.lines.length > 1 ? `${esc(x.name)}: ` : ""}${esc(usage(x))}`).join("<br>")}</span></span><span class="muted">Paid on ${esc(day(b.paid_at))}</span></li>`).join("")}</ul></section>`);
+    paid.querySelectorAll("li").forEach((li, i) => li.append(billTools(past[i]))); out.push(paid);
+  }
   return out;
 }
 
