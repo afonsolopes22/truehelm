@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-WcLGsnHzf2V3ShwFY9HCf11cyKxpI1YXpWRXi6lFfqA='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-5qVwoaaTz9DUbhcIMvflAsyEdIcgL40xp8h2UJq1DvE='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -123,6 +123,7 @@
   .num { text-align: right; font-variant-numeric: tabular-nums; } .sums .num:last-child, .sums th.num { text-align: right; } .sums td, .sums th { padding-block: 9px; } .sums .shop th { color: var(--ink); font-weight: 600; font-size: inherit; padding-top: 18px; } .sums .shop td { padding-top: 18px; } .sums tfoot th, .sums tfoot td { border: 0; color: var(--ink); font-size: 18px; font-weight: 640; padding-top: 14px; }
   .more-bill { flex: 1 1 100%; min-width: 0; } .tools { display: flex; flex-wrap: wrap; gap: 6px 26px; } .tools .link { min-height: 40px; } .every { margin-top: 14px; display: grid; gap: 26px; } .every h3 { font-size: 16px; margin-bottom: 4px; } .items { font-size: 15px; } .items td { overflow-wrap: anywhere; } .items td:first-child, .items .ref { white-space: nowrap; }
   .line { border-top: 1px solid var(--line); } .paid li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); } .paid li:last-child { border: 0; } .paid .more-bill { grid-column: 2 / -1; }
+  .connect { border-bottom: 1px solid var(--line); } .connect .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 24px; margin: 18px 0; } .connect .keys > div { display: grid; gap: 6px; align-content: start; } .connect label { font-weight: 600; } .connect input { width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--field); border-radius: 5px; padding: 10px 12px; min-height: 44px; } .connect .keys span { overflow-wrap: anywhere; } .connect .err:empty { display: none; } .connect .err { margin-top: 10px; }
   #paper { display: none; }
   .login { width: min(100% - 40px, 420px); margin: auto; padding-block: 40px; } .login h1 { font-size: 44px; margin: 34px 0 10px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; } .login #gmail { margin: 0 0 18px; } #with-google { margin-top: 26px; } #with-google .btn { width: 100%; gap: 12px; } #with-google + form { margin-top: 0; }
   .or { display: flex; align-items: center; gap: 14px; color: var(--muted); margin: 16px 0 10px; } .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); } .login #otp { min-width: 0; width: 100%; } .login p { overflow-wrap: anywhere; } #otp { font-size: 22px; letter-spacing: .18em; }
@@ -208,7 +209,7 @@ const asked = new Map(); // what is on the screen and the answer it was drawn fr
 const same = (data) => JSON.stringify(data, (k, v) => k === "updated" ? undefined : v) ?? "";
 async function call(fn, args) {
   const { data, error, status } = await sb.rpc(fn, args);
-  if (!error && fn !== "client_decide_refund") asked.set(`${fn} ${JSON.stringify(args)}`, [fn, args, same(data)]);
+  if (!error && !["client_decide_refund", "client_save_access"].includes(fn)) asked.set(`${fn} ${JSON.stringify(args)}`, [fn, args, same(data)]);
   if (!error) return data;
   // Without a session the database refuses everything. That is not a page that failed to load: the user has to log in again.
   if ((status === 401 || status === 403) && !(await sb.auth.getSession()).data.session) { ended(); return new Promise(() => {}); }
@@ -386,7 +387,7 @@ async function refresh() {
     if (!changed.length) return;
     before.forEach(([, [fn]], i) => { if (fn === "client_refunds") countRefunds(now[i]); if (fn === "client_bills") countBills(now[i]); });
     // Never take the page away from someone who is writing. What changed stays marked, so the next minute tries again.
-    if (app.querySelector(".sure") || app.contains(document.activeElement) && document.activeElement.matches("input, textarea")) { before.forEach(([key, was]) => { if (changed.includes(key)) asked.set(key, was); }); return; }
+    if (app.querySelector(".sure") || [...app.querySelectorAll(".connect input")].some((x) => x.value) || app.contains(document.activeElement) && document.activeElement.matches("input, textarea")) { before.forEach(([key, was]) => { if (changed.includes(key)) asked.set(key, was); }); return; }
     if (changed.some((key) => key.startsWith("client_me "))) return start();
     if (view === "emails" && inbox?.box.isConnected) return inbox.reload(changed);
     const at = scrollY; await render(); scrollTo(0, at);
@@ -438,13 +439,45 @@ const brief = (text) => { // what was said, without the greeting and the signatu
   if (parts.length > 1 && parts.at(-1).length < 70 && !/[?\d]/.test(parts.at(-1))) parts.pop();
   return parts.join(" ").slice(0, 420);
 };
+/** The owner types the store's passwords here, so they never travel in a chat. The browser encrypts them; only our server has the key to read them. */
+const ACCESS = [["email_pass", "Gmail app password", "The 16 letters Google showed you once."], ["shopify_client_id", "Shopify Client ID", "In your app, under Settings."], ["shopify_client_secret", "Shopify Client secret", "Next to the Client ID."]];
+const TESTED = { testing: ["wait", "Testing", "We are trying the connection now. This takes about a minute."], ok: ["ok", "Connected", "Everything works. There is nothing else to do here. We'll message you on WhatsApp."],
+  email: ["no", "Email didn't connect", "Check the email password in step 2 of the setup guide, then save it again."], shopify: ["no", "Shopify didn't connect", "The email works. Check the Client ID and Client secret, and that the app is installed on this store."] };
+function connectCard(s, publicKey) {
+  const t = TESTED[s.test], label = (key, text) => key === "email_pass" && !s.google ? "Email password" : text;
+  const card = el(`<section class="pane connect"${s.test === "testing" ? " data-testing" : ""}><header><h2>${s.test === "ok" ? "" : "Connect "}${esc(s.name)}</h2>${t ? `<span class="chip ${t[0]}">${t[1]}</span>` : ""}</header>
+    <p>${t ? t[2] : "Type these three here, never in a message. They are encrypted before they leave your browser."} ${s.test === "ok" || s.test === "testing" ? "" : `<a href="/setup" target="_blank" rel="noopener">Open the setup guide</a>`}</p>
+    ${s.test === "ok" || s.test === "testing" ? "" : `<form autocomplete="off"><div class="keys">${ACCESS.map(([key, text, help]) => `<div><label for="${esc(s.slug)}-${key}">${label(key, text)}</label>
+      <input id="${esc(s.slug)}-${key}" name="${key}" type="password" autocomplete="new-password" maxlength="200" placeholder="${s.have.includes(key) ? "Saved. Leave empty to keep it" : ""}"><span class="muted small">${key === "email_pass" ? `For ${esc(s.email)}. ${s.google ? help : "On Zoho and Hostinger, use an app password. On GoDaddy, the password of the inbox."}` : help}</span></div>`).join("")}</div>
+      <button class="btn go" type="submit">Save and test</button><p class="small err" role="alert"></p></form>`}</section>`);
+  const form = card.querySelector("form");
+  if (form) form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const say = form.querySelector('[role="alert"]'), button = form.querySelector("button"), typed = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+    if (s.google) typed.email_pass = typed.email_pass.replace(/\s+/g, "");
+    const missing = ACCESS.filter(([key]) => !typed[key] && !s.have.includes(key)).map(([key, text]) => label(key, text));
+    say.textContent = missing.length ? `Still missing: ${missing.join(", ")}.` : typed.email_pass && s.google && !/^[a-z]{16}$/i.test(typed.email_pass) ? "The Gmail app password has 16 letters. It is not your normal Google password." : !Object.values(typed).some(Boolean) ? "Type the one you want to change." : "";
+    if (say.textContent) return;
+    button.disabled = true;
+    try {
+      const key = await crypto.subtle.importKey("spki", Uint8Array.from(atob(publicKey), (c) => c.charCodeAt(0)), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]), locked = {};
+      for (const [name, value] of Object.entries(typed)) if (value) locked[name] = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.encrypt({ name: "RSA-OAEP" }, key, new TextEncoder().encode(value)))));
+      if (await call("client_save_access", { p_store: s.slug, p_secrets: locked }) !== "saved") throw new Error("not saved");
+      form.reset(); render();
+    } catch (e) { console.error(e); button.disabled = false; say.textContent = "It wasn't saved. Try again, or write to us on WhatsApp."; }
+  };
+  if (s.test === "testing") { const timer = setInterval(() => card.isConnected ? refresh() : clearInterval(timer), 8000); }
+  return card;
+}
 async function viewOverview() {
+  const connecting = await call("client_connect").catch(() => null);
   const [home, refunds, bills, mail] = await Promise.all([call("client_home", { p_store: store, p_days: days }), call("client_refunds"), loadBills().catch(() => []), call("client_emails", { p_store: store, p_find: null, p_before: null }).catch(() => [])]);
   countRefunds(refunds);
   const many = me.stores.length > 1, shown = me.stores.filter((s) => !store || s.slug === store), one = shown.length === 1 ? shown[0] : null, state = one && stateOf(one);
   const out = [bar(one ? `<span class="chip ${state[1]}">${state[0]}</span><span class="muted small">${state[2]}</span>` : "",
     `<nav class="seg" aria-label="Period">${[7, 30, 90].map((d) => `<a data-go href="${esc(link({ days: d }))}"${d === days ? ` aria-current="true"` : ""}>${d} days</a>`).join("")}</nav>`)];
 
+  out.push(...(connecting?.stores || []).filter((s) => !store || s.slug === store).map((s) => connectCard(s, connecting.key)));
   const ask = refunds.filter((r) => r.status === "pending" && (!store || r.store === store)), due = bills.filter((b) => b.status === "open" && b.url), yours = ask.length + due.length;
   const todo = ask.slice(0, 3).map((r) => [`Refund ${r.amount}?`, [r.reason, r.order && `order ${r.order}`, many && storeName(r.store)].filter(Boolean).join(", "), link({ view: "refunds" }), "Decide"]);
   if (ask.length > 3) todo.push([`${ask.length - 3} more ${ask.length === 4 ? "refund" : "refunds"}`, "", link({ view: "refunds" }), "See all"]);
