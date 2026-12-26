@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-THK7e6hyGBUuWgjwH2Fvd/SIqNiAeSRg2XfLaPjKSrE='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-C9PGeT3cyVWWvzn62ltEpVcA3Rg+eqPevQvBQ5tGx1o=' 'sha256-zLOcZX1uiiExdZisMw4gl/A7hEWH5TlUkd7rZjcRAe4='; connect-src https://oswrflktvgxrnghmvzdy.supabase.co; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Meridian Helm – Your account</title>
@@ -119,7 +119,7 @@
   main > .empty { position: relative; } main > .empty > * { position: relative; }
   main > .empty::before { content: ""; position: absolute; inset: 0; background: var(--teal); opacity: .42; -webkit-mask: url(../course.webp) 50% 40% / cover no-repeat, radial-gradient(closest-side, transparent 38%, #000); -webkit-mask-composite: source-in; mask: url(../course.webp) 50% 40% / cover no-repeat intersect, radial-gradient(closest-side, transparent 38%, #000); }
   body.out main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } body.out main::after { content: ""; background: #0F1D36 url(../chart.webp) 76% 45% / auto 135%; }
-  .login { width: min(100% - 40px, 420px); margin: auto; padding-block: 40px; } .login h1 { font-size: 44px; margin: 34px 0 10px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; } .login #gmail { margin: 0 0 18px; } #with-google { margin-top: 26px; } #with-google .btn { width: 100%; } #with-google + form { margin-top: 0; }
+  .login { width: min(100% - 40px, 420px); margin: auto; padding-block: 40px; } .login h1 { font-size: 44px; margin: 34px 0 10px; } .login form { display: grid; gap: 10px; margin-top: 24px; } .login label { font-weight: 600; } .login .btn { margin-top: 4px; } .login #gmail { margin: 0 0 18px; } #with-google { margin-top: 26px; } #with-google .btn { width: 100%; gap: 12px; } #with-google + form { margin-top: 0; }
   .or { display: flex; align-items: center; gap: 14px; color: var(--muted); margin: 16px 0 10px; } .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); } .login #otp { min-width: 0; width: 100%; } .login p { overflow-wrap: anywhere; } #otp { font-size: 22px; letter-spacing: .18em; }
 
   @media (min-width: 1500px) { body.in { grid-template-columns: 264px minmax(0, 1fr); } .inbox { grid-template-columns: clamp(340px, 21vw, 480px) minmax(0, 1fr) clamp(260px, 17vw, 380px); } .facts { display: block; } .talk .about { display: none; } .talk h2 { margin-bottom: 18px; } }
@@ -188,9 +188,11 @@ const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 const wait = (mins) => mins == null ? null : mins < 60 ? `${Math.round(mins)} min` : mins < 2880 ? `${Math.floor(mins / 60)} h${mins < 600 && Math.round(mins % 60) ? ` ${Math.round(mins % 60)} min` : ""}` : `${Math.round(mins / 1440)} days`;
 const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 async function call(fn, args) {
-  const { data, error } = await sb.rpc(fn, args);
-  if (error) throw new Error(error.message);
-  return data;
+  const { data, error, status } = await sb.rpc(fn, args);
+  if (!error) return data;
+  // Without a session the database refuses everything. That is not a page that failed to load: the user has to log in again.
+  if ((status === 401 || status === 403) && !(await sb.auth.getSession()).data.session) { ended(); return new Promise(() => {}); }
+  throw new Error(error.message);
 }
 const storeName = (slug) => me.stores.find((s) => s.slug === slug)?.name || "Your store";
 const KIND = { estado: "Order status", nao_encontrada: "Order not found", nao_recebida: "Parcel not received", cancelamento: "Cancellations", produto: "Product questions", devolucao: "Returns",
@@ -270,7 +272,7 @@ function showLogin(problem = "") {
   app.replaceChildren(el(`<section class="login">
     <div class="logo">${LOGO}</div>
     <h1>Log in</h1><p class="muted" id="intro">${CFG.googleClientId ? "Use your Google account, or get a link by email. There is no password to remember." : "We email you a link. Click it and you're in, with no password to remember."}</p>
-    ${CFG.googleClientId ? `<div id="with-google"><button class="btn" type="button">Continue with Google</button><p class="or"><span>or</span></p></div>` : ""}
+    ${CFG.googleClientId ? `<div id="with-google"><button class="btn" type="button"><img src="google.svg" width="20" height="20" alt="">Continue with Google</button><p class="or"><span>or</span></p></div>` : ""}
     <form id="ask"><label for="email">Your email</label><input id="email" type="email" required autocomplete="email" placeholder="name@yourstore.com">
       <button class="btn go" type="submit">Email me a login link</button><p class="small err" id="ask-say" role="status">${esc(problem)}</p></form>
     <form id="code" hidden><a class="btn go" id="gmail" target="_blank" rel="noopener" hidden>Open Gmail</a>
@@ -312,9 +314,18 @@ function showLogin(problem = "") {
   };
   app.querySelector("#again").onclick = () => showLogin();
 }
-async function logout() { await sb.auth.signOut(); me = null; inbox = null; showAccount(false); history.replaceState(null, "", BASE); showLogin(); }
+async function logout() { me = null; await sb.auth.signOut({ scope: "local" }); inbox = null; showAccount(false); history.replaceState(null, "", BASE); showLogin(); }
 document.getElementById("out").onclick = logout;
-sb.auth.onAuthStateChange((event) => { if (event === "SIGNED_IN" && !me) setTimeout(start); });
+// The session ended somewhere else, for example with Log out in another tab. The address stays, so logging in comes back to the same page.
+function ended() {
+  if (!me) return;
+  me = null; inbox = null; turn++; talks.clear(); showAccount(false); app.removeAttribute("aria-busy");
+  showLogin("You were logged out. Log in again to continue.");
+}
+sb.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_IN" && !me) setTimeout(start);
+  if (event === "SIGNED_OUT") setTimeout(ended);
+});
 
 // ------------------------------------------------------------------ pages and their links
 const PAGES = { overview: ["Overview", viewOverview], emails: ["Emails", viewEmails], refunds: ["Refunds", viewRefunds], payments: ["Payments", viewPayments] };
